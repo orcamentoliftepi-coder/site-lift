@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{var t=sessionStorage.getItem("liftTroca");if(t){document.documentElement.classList.add(t==="casa"?"casa":"chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<link rel="stylesheet" href="lift.css?v=20261226h">
+<script src="js/temas.js?v=20261226i"></script><link rel="stylesheet" href="lift.css?v=20261226i">
 </head>
 <body class="home">
 
@@ -120,7 +120,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261226h"></script>
+<script src="lift.js?v=20261226i"></script>
 <script>
 {
 const AVAL=[
@@ -146,7 +146,8 @@ fr.innerHTML=fr.textContent.split(' ').map((w,i)=>`<span style="animation-delay:
 
 /* vídeo do fundo: versão leve no celular; pausa fora da tela para poupar bateria */
 const vid=document.getElementById('heroVid');
-if(vid){vid.src=matchMedia('(max-width:760px)').matches?'video/hero-cel.mp4':'video/hero.mp4';
+if(vid&&window.LIFT_TEMA_SEMVIDEO)vid.remove();
+else if(vid){vid.src=matchMedia('(max-width:760px)').matches?'video/hero-cel.mp4':'video/hero.mp4';
   vid.muted=true;const tenta=()=>vid.play().catch(()=>{});tenta();
   new IntersectionObserver(e=>{e[0].isIntersecting?tenta():vid.pause()}).observe(vid);
   document.addEventListener('visibilitychange',()=>{document.hidden?vid.pause():tenta()});}
