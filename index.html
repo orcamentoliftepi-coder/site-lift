@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<script>(function(){var h=document.documentElement;function v(){try{var t=document.createElement("i");t.style.cssText="position:absolute;width:1px;height:1px;visibility:hidden;background-color:#fff;color:#000";h.appendChild(t);var c=getComputedStyle(t),f=c.backgroundColor!=="rgb(255, 255, 255)"||c.color!=="rgb(0, 0, 0)";t.remove();if(f||(/SamsungBrowser/.test(navigator.userAgent)&&matchMedia("(prefers-color-scheme: dark)").matches))h.classList.add("escuro")}catch(e){}}v();addEventListener("DOMContentLoaded",v);addEventListener("load",v)})()</script>
+<script>(function(){var h=document.documentElement;function v(){try{var t=document.createElement("i");t.style.cssText="position:absolute;width:1px;height:1px;visibility:hidden;background-color:#fff;color:#000";h.appendChild(t);var c=getComputedStyle(t),f=c.backgroundColor!=="rgb(255, 255, 255)"||c.color!=="rgb(0, 0, 0)";t.remove();if(f||/SamsungBrowser|MiuiBrowser/.test(navigator.userAgent))h.classList.add("escuro")}catch(e){}}v();addEventListener("DOMContentLoaded",v);addEventListener("load",v)})()</script>
 <title>LIFT Equipamentos de Proteção</title>
 <meta name="claude:search" content="Página inicial do site da LIFT, loja de equipamentos de proteção individual em Palmas. Fundo de cimento queimado, frase de abertura com barra de pesquisa, avaliações do Google passando em faixa, como funciona o pedido pelo WhatsApp e um menu grande para as outras páginas. Visual minimalista em cinza e verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{var t=sessionStorage.getItem("liftTroca");if(t){document.documentElement.classList.add(t==="casa"?"casa":"chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<link rel="stylesheet" href="lift.css?v=20261226d">
+<link rel="stylesheet" href="lift.css?v=20261226e">
 </head>
 <body class="home">
 
@@ -25,7 +25,7 @@
     <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
   </nav>
   <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
-  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><canvas width="52" height="6"></canvas><canvas width="52" height="6"></canvas><canvas width="52" height="6"></canvas></button>
 </header>
 
 <div class="menu-cel" id="menuCel" aria-hidden="true">
@@ -120,7 +120,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261226d"></script>
+<script src="lift.js?v=20261226e"></script>
 <script>
 {
 const AVAL=[

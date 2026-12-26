@@ -28,6 +28,14 @@ if(zap){
 /* menu do celular */
 const sand=document.getElementById('sand');
 if(sand){
+
+  /* linhas do menu desenhadas em canvas (cinza no claro, branco no escuro) */
+  const linhas=sand.querySelectorAll('canvas'),mq=matchMedia('(prefers-color-scheme: dark)');
+  const pinta=()=>{const esc=document.documentElement.classList.contains('escuro')||mq.matches;
+    const cor=esc?'#fff':getComputedStyle(sand).color;
+    linhas.forEach(cv=>{const x=cv.getContext('2d');x.clearRect(0,0,52,6);x.fillStyle=cor;x.beginPath();x.roundRect?x.roundRect(0,0,52,6,3):x.rect(0,0,52,6);x.fill()})};
+  pinta();mq.addEventListener&&mq.addEventListener('change',pinta);
+  new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   const fecha=()=>{document.body.classList.remove('menu');sand.setAttribute('aria-expanded','false')};
   sand.onclick=()=>{const on=document.body.classList.toggle('menu');sand.setAttribute('aria-expanded',on)};
   document.querySelectorAll('.menu-cel a').forEach(a=>a.addEventListener('click',fecha));

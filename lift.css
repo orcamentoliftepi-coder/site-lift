@@ -24,10 +24,10 @@ header.rolou .lupa-btn{display:grid;animation:aparece .3s}
 .lupa-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .lupa-btn:focus-visible,.sand:focus-visible{outline:2px solid var(--verde)}
 .sand{display:none;align-content:center;gap:6px}
-.sand span{display:block;width:26px;height:0;border-top:2.5px solid var(--cinza);border-radius:2px;transition:.3s} /* linha como borda: o celular que escurece sozinho a deixa clara */
-body.menu .sand span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
-body.menu .sand span:nth-child(2){opacity:0}
-body.menu .sand span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.sand canvas{display:block;width:26px;height:3px;transition:.3s} /* linhas em canvas: navegador que escurece sozinho não mexe na cor */
+body.menu .sand canvas:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+body.menu .sand canvas:nth-child(2){opacity:0}
+body.menu .sand canvas:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
 .menu-cel{position:fixed;inset:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:0 32px;gap:8px;opacity:0;visibility:hidden;transition:.35s}
 .menu-cel a{font-size:34px;text-decoration:none;color:var(--cinza);padding:8px 0;border-bottom:1px solid var(--linha);transform:translateY(16px);opacity:0;transition:.4s}
 body.menu .menu-cel{opacity:1;visibility:visible}
@@ -838,7 +838,7 @@ html{background:#121314}
 body{background:#121314}
 /* logo branca e menu sanduíche branco */
 .logo img,.rod .logo img,footer img[src*="logo_cinza"]{content:url(img/logo_branca.png)}
-.sand span{border-top-color:#fff}
+
 /* hero: vídeo escurecido para o texto claro aparecer */
 .hero-video{filter:brightness(.38) contrast(1.05)}
 .hero-poster,.hero video{background:#121314}
@@ -978,7 +978,7 @@ html.escuro{color-scheme:dark;--cinza:#b9bbbe;--cinza-esc:#e6e7e8;--cinza-cl:#8b
 html.escuro{background:#121314}
 html.escuro body{background:#121314}
 html.escuro .logo img,html.escuro .rod .logo img,html.escuro footer img[src*="logo_cinza"]{content:url(img/logo_branca.png)}
-html.escuro .sand span{border-top-color:#fff}
+
 html.escuro .hero-video{filter:brightness(.38) contrast(1.05)}
 html.escuro .hero-poster,html.escuro .hero video{background:#121314}
 html.escuro .busca label{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);box-shadow:0 6px 30px rgba(0,0,0,.35)}
