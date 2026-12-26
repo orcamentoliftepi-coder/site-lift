@@ -740,3 +740,16 @@ html.casa-vai .desce,html.casa-vai .zap{animation:surge .6s 1s cubic-bezier(.2,.
   .busca-slot .busca input::placeholder{color:transparent}
   .busca-slot .busca input:not(:placeholder-shown)+.ph{visibility:hidden}
 }
+/* Home no celular: dedo no lugar do mouse */
+@media(max-width:860px){
+  .hero .desce{display:none}
+  .hero .gesto{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3}
+}
+/* Fale conosco: e-mail e WhatsApp lado a lado também no celular */
+.form .so-pc{display:inline-flex}
+@media(max-width:860px){
+  .form .botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .form .botoes button{justify-content:center;font-size:15px;padding:14px 10px}
+}
+@media(max-width:860px){.form .botoes button{white-space:nowrap;font-size:14.5px;gap:6px}.form .pc-so{display:none}}
+@media(max-width:860px){.form .botoes button svg{display:none}}

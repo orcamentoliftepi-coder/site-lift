@@ -49,6 +49,7 @@
       </div></div>
     </div>
     <a class="desce" href="#avaliacoes" aria-label="Rolar para baixo"><span></span></a>
+    <div class="gesto" id="gesto" aria-hidden="true"><svg viewBox="0 0 48 64"><path class="g-seta" d="M24 4v14M18 10l6-6 6 6"/><path class="g-mao" d="M19 52V27a3 3 0 0 1 6 0v12m0-4a3 3 0 0 1 6 0v5m0-3a3 3 0 0 1 6 0v4m0-1a3 3 0 0 1 6 0v8c0 8-5 13-12 13h-3c-4 0-7-2-9-5l-7-10a3 3 0 0 1 5-4l2 3"/></svg></div>
   </section>
 
   <section class="aval" id="avaliacoes">
@@ -197,6 +198,46 @@ document.getElementById('lupaBtn').onclick=abre;
 veu.addEventListener('click',fecha);
 addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 LIFT.busca(q,document.getElementById('res'));
+
+/* celular: no lugar do mouse, um dedo arrastando para cima aparece após 1,5 s com a tela parada no início */
+{
+const celH=matchMedia('(max-width:860px)'),g=document.getElementById('gesto');
+let ultimo=Date.now();
+const mexeu=()=>{ultimo=Date.now();g.classList.remove('on')};
+['touchstart','scroll','wheel','keydown'].forEach(t=>addEventListener(t,mexeu,{passive:true}));
+setInterval(()=>{
+  if(!celH.matches||document.body.classList.contains('buscando')||document.body.classList.contains('menu'))return g.classList.remove('on');
+  if(scrollY<innerHeight*.3&&Date.now()-ultimo>1500&&!g.classList.contains('on')){
+    g.classList.add('on');
+    if(!window.LIFT_ZAP_MINI){window.LIFT_ZAP_MINI=true;dispatchEvent(new Event('scroll'));ultimo=Date.now()-1600}
+  }
+},250);
+}
+
+/* celular: "Comprar com a LIFT é simples" encaixa inteira na tela quando metade dos cartões aparece,
+   para ninguém precisar arrastar o dedo em cima das fotos (o que as faz passar para o lado sem querer) */
+{
+const celP=matchMedia('(max-width:860px)'),sec=document.getElementById('como'),ps=document.getElementById('passos');
+let parado,ultY=scrollY,sentido=1,encaixou=false,auto=false;
+addEventListener('scroll',()=>{
+  const y=scrollY;if(y!==ultY){sentido=y>ultY?1:-1;ultY=y}
+  if(!celP.matches||auto)return;
+  clearTimeout(parado);parado=setTimeout(encaixa,110);
+},{passive:true});
+function encaixa(){
+  const r=ps.getBoundingClientRect(),vh=innerHeight;
+  const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/r.height;
+  if(vis<.15){encaixou=false;return}         /* saiu da tela: pode encaixar de novo na próxima vez */
+  if(encaixou||vis>.97||vis<.45)return;
+  encaixou=true;auto=true;
+  /* alvo: título + cartões inteiros; se não couber, os cartões centralizados */
+  const h2=sec.querySelector('h2').getBoundingClientRect(),topo=Math.min(h2.top,r.top)-16,alt=r.bottom-topo;
+  const head=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--head'))||76;
+  let alvo=alt<=vh-head-12?scrollY+topo-head-((vh-head-alt)/2):scrollY+r.top-(vh-r.height)/2;
+  scrollTo({top:Math.max(0,alvo),behavior:LIFT.reduz?'auto':'smooth'});
+  setTimeout(()=>{auto=false},700);
+}
+}
 
 /* celular: frase numa linha só, do tamanho da tela; busca com 2/3 da frase */
 const slot=document.getElementById('slot');

@@ -55,10 +55,10 @@
   <p class="aviso" id="empresa" hidden></p>
   <textarea name="msg" placeholder="Deixe sua mensagem" required></textarea>
   <div class="botoes">
-    <button type="submit" class="sec so-pc" data-modo="email" id="btEmail">Enviar E-mail</button>
-    <button type="submit" data-modo="zap">Enviar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="submit" class="sec" data-modo="email" id="btEmail"><span>Enviar<span class="pc-so"> por</span> e-mail</span></button>
+    <button type="submit" data-modo="zap"><span>Enviar<span class="pc-so"> no</span> WhatsApp</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
-  <p class="aviso" id="aviso">Ao enviar, sua mensagem abre no WhatsApp da LIFT, pronta para mandar.</p>
+  <p class="aviso" id="aviso">Escolha como prefere enviar: a mensagem abre pronta no WhatsApp ou no seu e-mail.</p>
 </form>
 </div></section>
 </main>
@@ -80,10 +80,9 @@
 <script src="lift.js"></script>
 <script>
 {
-const EMAIL=''; /* e-mail da LIFT que recebe os contatos: a definir */
+const EMAIL='orcamento.liftepi@gmail.com'; /* e-mail da LIFT que recebe os contatos (Ian, 26/12) */
 const f=document.getElementById('form'),doc=document.getElementById('doc'),emp=document.getElementById('empresa'),aviso=document.getElementById('aviso');
 const pc=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>860;
-if(!pc)document.getElementById('btEmail').remove();
 let empresa='',consultado='';
 /* CNPJ: busca o nome fantasia na base pública da Receita (BrasilAPI) */
 const fmtDoc=v=>{const d=v.replace(/\D/g,'');if(d.length===14)return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5');if(d.length===11)return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');return v};
@@ -109,6 +108,9 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();
   let ok=true;
   f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim();i.classList.toggle('erro',!v);if(!v)ok=false});
+  /* e-mail: telefone com DDD é obrigatório (pelo menos 10 números) */
+  const tel=f.elements.telefone;
+  if(modo==='email'&&tel.value.replace(/\D/g,'').length<10){tel.classList.add('erro');ok=false;aviso.textContent='Para enviar por e-mail, preencha o telefone com DDD.'}
   if(!ok){f.querySelector('.erro').focus();return}
   await buscaCnpj();
   const d=Object.fromEntries(new FormData(f));
