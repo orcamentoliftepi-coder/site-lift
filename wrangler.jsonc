@@ -1,0 +1,9 @@
+{
+  // Site estático da LIFT servido como Worker de arquivos (Cloudflare)
+  "name": "site-lift",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
