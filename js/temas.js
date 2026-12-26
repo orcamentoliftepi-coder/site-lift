@@ -5,7 +5,7 @@
   var TEMAS=[
     {id:'neve',de:'12-15',ate:'12-25'},
     {id:'neve',de:'12-26',ate:'12-26',ano:2026},  /* só em 26/12/2026, pedido do Ian */
-    {id:'fogos',de:'12-27',ate:'01-01'},  /* Ano Novo, aprovado pelo Ian 26/12 */
+    {id:'fogos',de:'12-27',ate:'01-04'},  /* Ano Novo, aprovado pelo Ian 26/12 */
     {id:'janeiro',de:'01-05',ate:'01-31'}  /* Janeiro Branco, aprovado pelo Ian 26/12 */
   ];
   function md(d){return ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}

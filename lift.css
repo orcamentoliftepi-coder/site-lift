@@ -1015,14 +1015,14 @@ html.escuro .hero::after{background:linear-gradient(#161719 0%,rgba(22,23,25,.92
 }
 /* === temas por data (js/temas.js) === */
 .tema-fundo{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
-.tema-feliz{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(34px,4.2vw,64px);line-height:1;color:#a3a8ae;pointer-events:none;z-index:1;opacity:0;animation:felizEntra 1.6s .9s ease forwards}
+.tema-feliz{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-family:"Dancing Script",cursive;font-weight:600;font-size:clamp(34px,4.2vw,64px);line-height:1;color:#a3a8ae;pointer-events:none;z-index:1;opacity:0;animation:felizEntra 1.6s .9s ease forwards,temaSai 1.8s 9s ease forwards}
 html.escuro .tema-feliz{color:#8d939a}
 @media(prefers-color-scheme:dark){.tema-feliz{color:#8d939a}}
 @keyframes felizEntra{from{opacity:0;transform:translateY(-35%)}to{opacity:1;transform:translateY(-50%)}}
 .logo:has(.tema-laco){display:inline-flex;align-items:center;gap:7px}
 .tema-laco{display:inline-block;height:clamp(34px,3.3vw,52px);aspect-ratio:60/92;flex:none}
 .tema-laco svg{width:100%;height:100%;overflow:visible;display:block}
-.tema-jan{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;z-index:1;padding:0 20px;opacity:0;animation:felizEntra 1.4s .9s ease forwards}
+.tema-jan{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;z-index:1;padding:0 20px;opacity:0;animation:felizEntra 1.4s .9s ease forwards,temaSai 1.8s 9s ease forwards}
 .tema-jan p{margin:0}
 .tj-t{font-size:clamp(14px,1.15vw,18px);font-weight:600;color:#8d939a;letter-spacing:.01em}
 .tj-f{font-size:clamp(12.5px,1vw,15px);color:#9aa0a6;margin-top:4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1030,3 +1030,5 @@ html.escuro .tema-feliz{color:#8d939a}
 .tj-b:hover{border-color:var(--verde);color:var(--verde-esc)}
 html.escuro .tj-t{color:#c3c7cc}html.escuro .tj-f{color:#a9aeb4}html.escuro .tj-b{color:#c3c7cc;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
 @media(prefers-color-scheme:dark){.tj-t{color:#c3c7cc}.tj-f{color:#a9aeb4}.tj-b{color:#c3c7cc;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}}
+/* mensagens de tema na home somem sozinhas depois de ~9 s (regra do Ian para todos os temas) */
+@keyframes temaSai{from{opacity:1;transform:translateY(-50%)}to{opacity:0;transform:translateY(-62%);visibility:hidden}}
