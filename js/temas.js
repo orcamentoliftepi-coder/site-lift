@@ -4,14 +4,15 @@
 (function(){
   var TEMAS=[
     {id:'neve',de:'12-15',ate:'12-25'},
-    {id:'fogos',de:'12-27',ate:'01-01'}  /* Ano Novo, aprovado pelo Ian 26/12 */
+    {id:'fogos',de:'12-27',ate:'01-01'},  /* Ano Novo, aprovado pelo Ian 26/12 */
+    {id:'janeiro',de:'01-05',ate:'01-31'}  /* Janeiro Branco, aprovado pelo Ian 26/12 */
   ];
   function md(d){return ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function ativo(t,hoje){return t.de<=t.ate?(hoje>=t.de&&hoje<=t.ate):(hoje>=t.de||hoje<=t.ate)}
   var tema=null,q=window.LIFT_TEMA_FORCA||(location.search.match(/[?&]tema=([\w-]+)/)||[])[1];
   try{if(q)sessionStorage.setItem('liftTema',q);q=q||sessionStorage.getItem('liftTema')}catch(e){}
   if(q){tema=q==='nenhum'?null:q}
-  else{var h=md(new Date());for(var i=0;i<TEMAS.length;i++)if(ativo(TEMAS[i],h)){tema=TEMAS[i].id;break}}
+  else{var h=md(new Date());for(var i=0;i<TEMAS.length;i++)if(!TEMAS[i].fora&&ativo(TEMAS[i],h)){tema=TEMAS[i].id;break}}
   if(!tema)return;
   document.documentElement.setAttribute('data-tema',tema);
   window.LIFT_TEMA=tema;
@@ -102,5 +103,77 @@
       document.addEventListener('visibilitychange',function(){if(!document.hidden&&!rodando){rodando=true;t0=0;requestAnimationFrame(quadro)}});
     };
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciaF);else iniciaF();
+  }
+  /* ---------- LAÇO das campanhas do mês, logo à DIREITA da logo (a logo continua no canto esquerdo) ---------- */
+  var LACO={janeiro:'branco',setembro:'amarelo',outubro:'rosa',novembro:'azul'};
+  var COR_LACO={ /* borda, claro, escuro, parte de trás */
+    branco:['#aeb3b9','#ffffff','#dfe2e6','#c9cdd2'],
+    amarelo:['#a87a00','#ffe680','#f2b705','#cf9a00'],
+    rosa:['#a8285f','#ffc0da','#ec5f9b','#c94482'],
+    azul:['#173f80','#9fd0ff','#2f7de1','#2160b5']};
+  function svgLaco(c,id){
+    var k=COR_LACO[c],G='url(#'+id+')';
+    var alca='M30 47C38 35 45 22 41 12C37 3 23 3 19 12C15 22 22 35 30 47';
+    var faixa=function(d,cor){return '<path d="'+d+'" stroke="'+k[0]+'" stroke-opacity=".75" stroke-width="12.4"/>'+
+      '<path d="'+d+'" stroke="'+cor+'" stroke-width="11.2"/>'+
+      '<path d="'+d+'" stroke="#fff" stroke-opacity=".6" stroke-width="3.6" filter="url(#'+id+'b)" transform="translate(-1.8 -.6)"/>'+
+      '<path d="'+d+'" stroke="#000" stroke-opacity=".10" stroke-width="2.4" filter="url(#'+id+'b)" transform="translate(2.6 .8)"/>'};
+    return '<svg viewBox="2 -2 56 94"><defs>'+
+      '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+k[1]+'"/><stop offset=".55" stop-color="'+k[2]+'"/><stop offset="1" stop-color="'+k[1]+'"/></linearGradient>'+
+      '<linearGradient id="'+id+'t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+k[3]+'"/><stop offset="1" stop-color="'+k[2]+'"/></linearGradient>'+
+      '<filter id="'+id+'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".9"/></filter>'+
+      '<filter id="'+id+'s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-1" dy="1.2" stdDeviation="1.1" flood-opacity=".28"/></filter>'+
+      '<mask id="'+id+'m"><rect width="60" height="92" fill="#fff"/>'+
+      '<polygon points="6.43,82.06 4.39,86.62 17.53,92.50 19.57,87.94 15.45,79.52" fill="#000"/>'+
+      '<polygon points="40.43,87.94 42.47,92.50 55.61,86.62 53.57,82.06 44.55,79.52" fill="#000"/></mask></defs>'+
+      '<g fill="none" stroke-linejoin="round" mask="url(#'+id+'m)">'+
+      faixa('M30 47L13 85','url(#'+id+'t)')+       /* ponta de trás (mais escura) */
+      faixa(alca,G)+                                 /* alça */
+      '<g filter="url(#'+id+'s)">'+faixa('M30 47L47 85',G)+'</g>'+ /* ponta da frente, com sombra */
+      '</g></svg>'}
+  if(LACO[tema]){
+    var poeLaco=function(){
+      var lg=document.querySelector('#topo .logo');if(!lg||lg.querySelector('.tema-laco'))return;
+      var sp=document.createElement('span');sp.className='tema-laco';sp.setAttribute('aria-hidden','true');
+      sp.innerHTML=svgLaco(LACO[tema],'lc'+tema);lg.appendChild(sp)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poeLaco);else poeLaco();
+  }
+
+  /* ---------- JANEIRO BRANCO: mensagem + frase aleatória + botão da NR-1 ---------- */
+  if(tema==='janeiro'){
+    var FRASES=[
+      'Saúde mental também é segurança no trabalho.',
+      'Pausas fazem parte de um trabalho seguro.',
+      'Respeito no trabalho protege a mente.',
+      'Pedir ajuda é sinal de força.',
+      'Metas justas também previnem acidentes.',
+      'Cansaço extremo também é um risco.',
+      'Ambiente saudável começa pelo diálogo.',
+      'Assédio é risco psicossocial. Denuncie.',
+      'Mente cuidada, trabalho mais seguro.',
+      'Escutar a equipe também previne acidentes.',
+      'Estresse constante não é normal.',
+      'Descanso também faz parte do trabalho.',
+      'Ninguém precisa enfrentar tudo sozinho.',
+      'Riscos psicossociais também se gerenciam.',
+      'A NR-1 também cuida da saúde mental.',
+      'Bom clima na equipe também é prevenção.',
+      'Sobrecarga também é risco ocupacional.',
+      'Quem está bem trabalha com mais segurança.'
+    ];
+    var iniciaJ=function(){
+      var hero=document.getElementById('hero');if(!hero)return;
+      var ult=-1;try{ult=+sessionStorage.getItem('liftFraseJan')}catch(e){}
+      var n;do{n=Math.floor(Math.random()*FRASES.length)}while(n===ult&&FRASES.length>1);
+      try{sessionStorage.setItem('liftFraseJan',n)}catch(e){}
+      var bx=document.createElement('div');bx.className='tema-jan';
+      bx.innerHTML='<p class="tj-t">Janeiro, mês da saúde mental</p><p class="tj-f"></p><a class="tj-b" href="downloads.html#nr-1">Leia a NR-1</a>';
+      bx.querySelector('.tj-f').textContent=FRASES[n];hero.appendChild(bx);
+      function pos(){var tp=document.getElementById('topo'),fr=document.getElementById('frase');if(!fr)return;
+        var hr=hero.getBoundingClientRect(),a=tp?tp.getBoundingClientRect().bottom:0,b=fr.getBoundingClientRect().top;
+        bx.style.top=(a+(b-a)*.44-hr.top)+'px'}
+      pos();addEventListener('resize',pos);addEventListener('load',pos);setTimeout(pos,1600);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciaJ);else iniciaJ();
   }
 })();

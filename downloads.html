@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<script src="js/temas.js?v=20261226j"></script><link rel="stylesheet" href="lift.css?v=20261226j">
+<script src="js/temas.js?v=20261226k"></script><link rel="stylesheet" href="lift.css?v=20261226k">
 </head>
 <body>
 
@@ -232,7 +232,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261226j"></script>
+<script src="lift.js?v=20261226k"></script>
 <script>
 {
 const esc=LIFT.esc;
@@ -390,6 +390,8 @@ function ajustaNrs(){
   const sobra=nrsEl.scrollHeight>fechada+4;
   verNrs.hidden=!sobra;caixa.classList.toggle('cortada',sobra&&!nrsAberto);
 }
+/* link direto para uma NR: downloads.html#nr-1 abre a NR-1 */
+addEventListener('load',()=>{const m=location.hash.match(/^#nr-?(\d+)/i);if(m)setTimeout(()=>abreNr(+m[1]),400)});
 function abreNrs(abrir){
   nrsAberto=abrir;caixa.classList.toggle('aberta',abrir);
   verNrs.setAttribute('aria-expanded',abrir);verNrs.querySelector('span').textContent=abrir?'Ver menos normas':'Ver todas as normas';
