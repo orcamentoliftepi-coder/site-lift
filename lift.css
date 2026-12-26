@@ -702,3 +702,29 @@ body.buscando.fechando .busca input{font-size:16px}
 }
 .zap .bola img{width:100%;height:100%;display:block;pointer-events:none}
 .busca input{-webkit-appearance:none;appearance:none;padding:0;min-width:0}
+/* busca aberta no celular: vai para o alto da tela (o teclado não cobre) e não muda de tamanho no meio da animação */
+@media(max-width:760px){
+  body.buscando .busca{top:calc(env(safe-area-inset-top,0px) + 16px);width:calc(100vw - 28px);left:14px;transform:none}
+  body.buscando .busca label,body.buscando.fechando .busca label{transition:none;height:52px}
+  body.buscando .busca input{font-size:17px;transition:none}
+  body.buscando .busca input::placeholder{font-size:15px}
+  body.buscando.fechando .busca input{font-size:17px}
+  body.buscando .veu{transition:opacity .45s,visibility .45s}
+}
+/* ===== VOLTA PARA A HOME: a tela clareia em branco e a página principal aparece aos poucos (~1,5 s) ===== */
+html.saindo-casa::before{clip-path:none;background:#fff;opacity:0;animation:clareia .5s ease forwards}
+html.saindo-casa::after,html.casa::after{display:none}
+html.casa::before{clip-path:none;background:#fff;opacity:1}
+html.casa-vai::before{animation:apaga .9s .1s ease forwards}
+html.casa #topo .logo,html.casa #topo nav,html.casa #topo button,html.casa .hero-video,html.casa #frase,html.casa .busca-slot,html.casa .desce,html.casa .zap{opacity:0}
+html.casa-vai .hero-video{animation:surgeV 1.2s .1s ease both}
+html.casa-vai #topo .logo{animation:surge .7s .35s cubic-bezier(.2,.8,.2,1) both}
+html.casa-vai #topo nav,html.casa-vai #topo button{animation:surge .7s .5s cubic-bezier(.2,.8,.2,1) both}
+html.casa-vai #frase{animation:surge .8s .6s cubic-bezier(.2,.8,.2,1) both}
+html.casa-vai .busca-slot{animation:surge .7s .8s cubic-bezier(.2,.8,.2,1) both}
+html.casa-vai .desce,html.casa-vai .zap{animation:surge .6s 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes clareia{to{opacity:1}}
+@keyframes apaga{from{opacity:1}to{opacity:0}}
+@keyframes surge{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes surgeV{from{opacity:0;transform:translateY(var(--py,0)) scale(1.1)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html.casa *{opacity:1!important;animation:none!important}}

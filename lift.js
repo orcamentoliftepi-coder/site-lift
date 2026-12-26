@@ -110,17 +110,20 @@ addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lupaB
 /* transição entre páginas do site */
 (()=>{
   const h=document.documentElement;
+  if(h.classList.contains('casa')){requestAnimationFrame(()=>requestAnimationFrame(()=>{h.classList.add('casa-vai');setTimeout(()=>h.classList.remove('casa','casa-vai'),1700)}))}
   if(h.classList.contains('chegando')){requestAnimationFrame(()=>{h.classList.add('chegou');h.classList.remove('chegando');setTimeout(()=>h.classList.remove('chegou'),1200)})}
-  addEventListener('pageshow',e=>{if(e.persisted)h.classList.remove('saindo','chegando','chegou')});
+  addEventListener('pageshow',e=>{if(e.persisted)h.classList.remove('saindo','saindo-casa','chegando','chegou','casa','casa-vai')});
   if(reduz)return;
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(a.target==='_blank'||a.hasAttribute('download'))return;
     const u=new URL(a.href,location.href);
-    if(u.origin!==location.origin||!/\.html$/.test(u.pathname)||(u.pathname===location.pathname))return;
+    const pag=p=>p.replace(/\/index\.html$|\/$/,'/').replace(/\.html$/,'');
+    if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname)||pag(u.pathname)===pag(location.pathname))return;
     e.preventDefault();
-    try{sessionStorage.setItem('liftTroca','1')}catch(_){}
-    h.classList.add('saindo');setTimeout(()=>{location.href=a.href},700);
+    const casa=pag(u.pathname).endsWith('/'); /* indo para a home: tela clareia em branco */
+    try{sessionStorage.setItem('liftTroca',casa?'casa':'1')}catch(_){}
+    h.classList.add(casa?'saindo-casa':'saindo');setTimeout(()=>{location.href=a.href},casa?520:700);
   });
 })();
 return {ZAP,zapUrl,esc,reduz,busca,acha,norm,PRODUTOS};
