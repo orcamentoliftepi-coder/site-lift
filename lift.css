@@ -728,3 +728,15 @@ html.casa-vai .desce,html.casa-vai .zap{animation:surge .6s 1s cubic-bezier(.2,.
 @keyframes surge{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes surgeV{from{opacity:0;transform:translateY(var(--py,0)) scale(1.1)}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){html.casa *{opacity:1!important;animation:none!important}}
+/* Celular: a barra da home tem exatamente o tamanho de lupa + frase, com a mesma folga dos dois lados, centralizada.
+   O texto visível é o .ph (mede a largura); o campo de digitação fica por cima dele. */
+.busca .ph{display:none}
+@media(max-width:860px){
+  .busca-slot{width:fit-content;max-width:calc(100% - 24px)}
+  .busca-slot .busca{width:auto}
+  .busca-slot .busca label{position:relative;display:inline-flex;padding:0 14px}
+  .busca-slot .busca .ph{display:block;white-space:nowrap;font:400 13.5px "Open Sans",sans-serif;color:var(--cinza);pointer-events:none}
+  .busca-slot .busca input{position:absolute;inset:0;width:100%;padding:0 14px 0 39px;font-size:16px}
+  .busca-slot .busca input::placeholder{color:transparent}
+  .busca-slot .busca input:not(:placeholder-shown)+.ph{visibility:hidden}
+}

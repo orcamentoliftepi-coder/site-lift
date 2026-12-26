@@ -43,6 +43,7 @@
         <label>
           <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
           <input id="q" type="search" placeholder="O que você procura hoje?" autocomplete="off" aria-label="Buscar produto">
+          <span class="ph" aria-hidden="true">O que você procura hoje?</span>
         </label>
         <div class="res" id="res"></div>
       </div></div>
@@ -166,6 +167,7 @@ const flip=(a,b)=>{const sx=a.width/b.width,sy=(a.height||b.height)/b.height;
   return `translate(${a.left-b.left}px,${a.top-b.top}px) scale(${sx},${sy})`};
 const abre=()=>{if(document.body.classList.contains('buscando'))return;
   const a=origem();
+  slotB.style.width=slotB.offsetWidth+'px'; /* guarda o lugar enquanto a barra está aberta */
   document.body.appendChild(busca);document.body.classList.add('buscando');q.focus({preventScroll:true});
   const b=busca.querySelector('label').getBoundingClientRect();
   if(anim)anim.cancel();
@@ -180,7 +182,7 @@ const fecha=()=>{if(!document.body.classList.contains('buscando')||busca.dataset
   document.getElementById('res').classList.remove('on');q.blur();
   const b=busca.querySelector('label').getBoundingClientRect(),bb=busca.getBoundingClientRect(),a=origem();
   busca.dataset.fechando='1';document.body.classList.add('fechando');
-  let fim=()=>{document.body.classList.remove('buscando','fechando');slotB.appendChild(busca);delete busca.dataset.fechando;busca.style.transformOrigin='';if(anim)anim.cancel();anim=null};
+  let fim=()=>{document.body.classList.remove('buscando','fechando');slotB.appendChild(busca);slotB.style.width='';delete busca.dataset.fechando;busca.style.transformOrigin='';if(anim)anim.cancel();anim=null};
   if(anim)anim.cancel();
   if(!DUR){fim();return}
   if(cel760.matches){
@@ -203,17 +205,7 @@ function ajustaFrase(){
     fr.style.whiteSpace='nowrap';fr.style.fontSize='100px';
     const w=fr.scrollWidth,disp=fr.parentElement.clientWidth-40;
     const fs=Math.min(100*disp/w,60);fr.style.fontSize=fs+'px';
-    const fw=w*fs/100,inp=document.getElementById('q'),lab=inp.parentElement;
-    /* mede o texto do placeholder com a fonte real que o aparelho usa */
-    const ph=getComputedStyle(inp,'::placeholder'),sp=document.createElement('span');
-    sp.textContent=inp.placeholder;
-    sp.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:'+ph.fontFamily+';font-size:'+ph.fontSize+';font-weight:'+ph.fontWeight+';letter-spacing:'+ph.letterSpacing;
-    document.body.appendChild(sp);const tw=Math.ceil(sp.getBoundingClientRect().width);sp.remove();
-    let larg=Math.round(Math.max(fw*2/3,1));slot.style.width=larg+'px';
-    /* cresce até a frase inteira caber dentro do campo (só 4px de folga) */
-    const extra=lab.offsetWidth-inp.clientWidth;
-    larg=tw+extra+4; /* exatamente o tamanho da frase, sem sobra */
-    slot.style.width=Math.round(Math.min(larg,fw*.92,fr.parentElement.clientWidth-24))+'px';
+    if(!document.body.classList.contains('buscando'))slot.style.width=''; /* a largura da busca vem do próprio texto (ver .ph no lift.css) */
   }else{fr.style.whiteSpace='';fr.style.fontSize='';slot.style.width=''}
 }
 document.fonts.ready.then(ajustaFrase);addEventListener('resize',ajustaFrase);addEventListener('load',ajustaFrase);setTimeout(ajustaFrase,1200);ajustaFrase();
