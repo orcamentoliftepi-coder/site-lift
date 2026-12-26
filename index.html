@@ -110,7 +110,7 @@
 <div class="veu" id="veu"></div>
 
 <a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Fale com nosso time pelo WhatsApp">
-  <span class="bola"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bal" d="M32 6a26 26 0 0 0-22.4 39.3L6 58l13.2-3.5A26 26 0 1 0 32 6Z"/><path class="seta" d="M70.8 500.5 58.1 370.4 532.1 150.9 563 664 431.3 722 277.1 579.3Z" transform="translate(18.3 12.2) scale(.045)"/></svg></span>
+  <span class="bola"><img src="img/zap.png" alt="" aria-hidden="true"></span>
   <span class="txt">Fale com nosso time.</span>
 </a>
 
@@ -190,13 +190,20 @@ function ajustaFrase(){
     fr.style.whiteSpace='nowrap';fr.style.fontSize='100px';
     const w=fr.scrollWidth,disp=fr.parentElement.clientWidth-40;
     const fs=Math.min(100*disp/w,60);fr.style.fontSize=fs+'px';
-    const fw=w*fs/100,inp=document.getElementById('q'),cv=document.createElement('canvas').getContext('2d');
-    cv.font='400 13.5px "Open Sans",sans-serif';
-    const precisa=Math.ceil(cv.measureText(inp.placeholder).width)+17+8+24+14; /* texto + lupa + espaço + bordas + folga */
-    slot.style.width=Math.round(Math.min(Math.max(fw*2/3,precisa),fw*.88))+'px';
+    const fw=w*fs/100,inp=document.getElementById('q'),lab=inp.parentElement;
+    /* mede o texto do placeholder com a fonte real que o aparelho usa */
+    const ph=getComputedStyle(inp,'::placeholder'),sp=document.createElement('span');
+    sp.textContent=inp.placeholder;
+    sp.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:'+ph.fontFamily+';font-size:'+ph.fontSize+';font-weight:'+ph.fontWeight+';letter-spacing:'+ph.letterSpacing;
+    document.body.appendChild(sp);const tw=Math.ceil(sp.getBoundingClientRect().width);sp.remove();
+    let larg=Math.round(Math.max(fw*2/3,1));slot.style.width=larg+'px';
+    /* cresce até a frase inteira caber dentro do campo (com folga de 24px, o iPhone desenha a fonte um pouco mais larga) */
+    const extra=lab.offsetWidth-inp.clientWidth;
+    larg=Math.max(larg,tw+extra+24);
+    slot.style.width=Math.round(Math.min(larg,fw*.92,fr.parentElement.clientWidth-24))+'px';
   }else{fr.style.whiteSpace='';fr.style.fontSize='';slot.style.width=''}
 }
-document.fonts.ready.then(ajustaFrase);addEventListener('resize',ajustaFrase);ajustaFrase();
+document.fonts.ready.then(ajustaFrase);addEventListener('resize',ajustaFrase);addEventListener('load',ajustaFrase);setTimeout(ajustaFrase,1200);ajustaFrase();
 
 /* passos: no celular é carrossel; a tarja sobe no cartão que está no centro */
 const passos=document.getElementById('passos'),pts=[...document.querySelectorAll('#pontos i')],cards=[...passos.children];

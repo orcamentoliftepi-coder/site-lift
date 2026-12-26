@@ -17,6 +17,8 @@ const opsDe=t=>t==='area'?AREAS.map(n=>({n})):(FIL[t]||[]);
 function passa(p){
   if(!fil)return true;
   if(fil.t==='area')return p.cat===fil.n;
+  const seg=(window.LIFT_SEG||{})[p.id],cod=(window.LIFT_COD||{})[fil.n];
+  if(seg&&cod)return seg.includes(cod);
   const o=(FIL[fil.t]||[]).find(x=>x.n===fil.n);if(!o)return true;
   const n=norm(p.nome);return o.k.some(k=>n.includes(norm(k)));
 }
@@ -30,7 +32,9 @@ function tipos(){
 }
 $('pfTipos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aberto=aberto===b.dataset.t?null:b.dataset.t;tipos()});
 $('pfOps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  fil=fil&&fil.t===aberto&&fil.n===b.dataset.n?null:{t:aberto,n:b.dataset.n};tipos();desenha()});
+  fil=fil&&fil.t===aberto&&fil.n===b.dataset.n?null:{t:aberto,n:b.dataset.n};
+  if(fil&&innerWidth<=760)aberto=null; /* no celular fecha a lista para mostrar os produtos */
+  tipos();desenha();if(fil)$('pfN').scrollIntoView({behavior:LIFT.reduz?'auto':'smooth',block:'start'})});
 $('pfQ').addEventListener('input',()=>{q=$('pfQ').value.trim();desenha()});
 function limpaFiltro(){fil=null;tipos();desenha()}
 
