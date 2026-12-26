@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale conosco | LIFT</title>
+<meta name="claude:search" content="Página Fale conosco do site da LIFT: formulário de contato que abre a mensagem pronta no WhatsApp, com endereço, WhatsApp e Instagram ao lado. Visual minimalista em cinza e verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
+<link rel="stylesheet" href="lift.css">
+</head>
+<body>
+
+<header id="topo">
+  <a class="logo" href="index.html" aria-label="LIFT, início"><img src="img/logo_cinza.png" alt="LIFT EPI"></a>
+  <nav class="links" aria-label="Menu principal">
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="fale-conosco.html">Fale Conosco</a>
+    <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+  </nav>
+  <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu-cel" id="menuCel" aria-hidden="true">
+  <a href="quem-somos.html">Quem somos</a>
+  <a href="produtos.html">Produtos</a>
+  <a href="downloads.html">Downloads</a>
+  <a href="fale-conosco.html">Fale Conosco</a>
+  <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+</div>
+
+<main>
+<section class="pag"><div class="wrap contato">
+<div>
+  <h1 class="revela">Fale conosco</h1>
+  <p class="lead revela">Preencha o formulário e nosso time responde pelo WhatsApp, ou fale direto pelos canais abaixo.</p>
+  <ul class="dados revela">
+    <li><svg viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z"/></svg><div><b>WhatsApp</b><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a></div></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Endereço</b>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388<br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></div></li>
+    <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a></div></li>
+  </ul>
+</div>
+<form class="form revela" id="form" novalidate>
+  <input name="nome" placeholder="Nome" autocomplete="name" required>
+  <input name="email" type="email" placeholder="E-mail" autocomplete="email">
+  <div class="duas">
+    <input name="cidade" placeholder="Cidade / Estado" autocomplete="address-level2">
+    <input name="telefone" type="tel" placeholder="Telefone" autocomplete="tel" required>
+  </div>
+  <input name="doc" id="doc" placeholder="CPF / CNPJ" inputmode="numeric">
+  <p class="aviso" id="empresa" hidden></p>
+  <textarea name="msg" placeholder="Deixe sua mensagem" required></textarea>
+  <div class="botoes">
+    <button type="submit" class="sec so-pc" data-modo="email" id="btEmail">Enviar E-mail</button>
+    <button type="submit" data-modo="zap">Enviar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <p class="aviso" id="aviso">Ao enviar, sua mensagem abre no WhatsApp da LIFT, pronta para mandar.</p>
+</form>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap rod">
+    <img src="img/logo_cinza.png" alt="LIFT EPI">
+    <p class="emp"><b>LIFT EQUIPAMENTOS DE PROTECAO LTDA</b><br>CNPJ 53.595.751/0001-64<br>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</p>
+    <p class="cont"><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a><br><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a><br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></p>
+  </div>
+</footer>
+
+<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Fale com nosso time pelo WhatsApp">
+  <span class="bola"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bal" d="M32 6a26 26 0 0 0-22.4 39.3L6 58l13.2-3.5A26 26 0 1 0 32 6Z"/><path class="seta" d="M70.8 500.5 58.1 370.4 532.1 150.9 563 664 431.3 722 277.1 579.3Z" transform="translate(18.3 12.2) scale(.045)"/></svg></span>
+  <span class="txt">Fale com nosso time.</span>
+</a>
+
+<script src="js/produtos-dados.js"></script>
+<script src="lift.js"></script>
+<script>
+{
+const EMAIL=''; /* e-mail da LIFT que recebe os contatos: a definir */
+const f=document.getElementById('form'),doc=document.getElementById('doc'),emp=document.getElementById('empresa'),aviso=document.getElementById('aviso');
+const pc=matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>860;
+if(!pc)document.getElementById('btEmail').remove();
+let empresa='',consultado='';
+/* CNPJ: busca o nome fantasia na base pública da Receita (BrasilAPI) */
+const fmtDoc=v=>{const d=v.replace(/\D/g,'');if(d.length===14)return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5');if(d.length===11)return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');return v};
+async function buscaCnpj(){
+  const d=doc.value.replace(/\D/g,'');
+  doc.value=fmtDoc(doc.value);
+  if(d.length!==14){empresa='';emp.hidden=true;return}
+  if(d===consultado)return;consultado=d;
+  emp.hidden=false;emp.textContent='Consultando CNPJ...';
+  try{
+    const r=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+d);
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    empresa=(j.nome_fantasia||'').trim()||(j.razao_social||'').trim();
+    emp.textContent=empresa?'Empresa: '+empresa:'';emp.hidden=!empresa;
+  }catch(e){empresa='';emp.hidden=true}
+}
+doc.addEventListener('blur',buscaCnpj);
+doc.addEventListener('input',()=>{if(doc.value.replace(/\D/g,'').length===14)buscaCnpj()});
+let modo='zap';
+f.querySelectorAll('button[data-modo]').forEach(b=>b.addEventListener('click',()=>modo=b.dataset.modo));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  let ok=true;
+  f.querySelectorAll('[required]').forEach(i=>{const v=i.value.trim();i.classList.toggle('erro',!v);if(!v)ok=false});
+  if(!ok){f.querySelector('.erro').focus();return}
+  await buscaCnpj();
+  const d=Object.fromEntries(new FormData(f));
+  const dados=[['Nome',d.nome],['Empresa',empresa],['E-mail',d.email],['Cidade/Estado',d.cidade],['Telefone',d.telefone],['CPF/CNPJ',d.doc]].filter(x=>x[1]&&String(x[1]).trim());
+  let url,rotulo;
+  if(modo==='email'){
+    const assunto='Sol. Contato LIFT | '+(empresa||d.nome.trim());
+    const corpo='DADOS DO CONTATO\n'+dados.map(([k,v])=>k+': '+v).join('\n')+'\n\nMENSAGEM\n'+d.msg.trim();
+    url='mailto:'+EMAIL+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
+    rotulo='Abrir no e-mail →';
+  }else{
+    const txt='Olá! Vim pelo site da LIFT.\n\n'+dados.map(([k,v])=>'*'+k+':* '+v).join('\n')+'\n\n*Mensagem:*\n'+d.msg.trim();
+    url=LIFT.zapUrl(txt);rotulo='Abrir no WhatsApp →';
+  }
+  let a=document.getElementById('abrir');
+  if(!a){a=document.createElement('a');a.id='abrir';a.className='abrir';a.rel='noopener';f.appendChild(a)}
+  a.href=url;a.target=modo==='email'?'_self':'_blank';a.textContent=rotulo;
+  aviso.textContent=modo==='email'?'Mensagem pronta. Clique abaixo para abrir no seu e-mail.':'Mensagem pronta. Toque abaixo para enviar no WhatsApp.';
+  a.focus();
+});
+f.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>i.classList.remove('erro')));
+}
+</script>
+</body>
+</html>

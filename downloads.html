@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads | LIFT</title>
+<meta name="claude:search" content="Página Downloads do site da LIFT: catálogo com download em PDF e catálogo virtual com folhas virando em 3D, lista das Normas Regulamentadoras com links oficiais e gerador gratuito de fichas de entrega de EPI com logo da empresa e planilha de colaboradores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
+<link rel="stylesheet" href="lift.css">
+</head>
+<body>
+
+<header id="topo">
+  <a class="logo" href="index.html" aria-label="LIFT, início"><img src="img/logo_cinza.png" alt="LIFT EPI"></a>
+  <nav class="links" aria-label="Menu principal">
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="fale-conosco.html">Fale Conosco</a>
+    <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+  </nav>
+  <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu-cel" id="menuCel" aria-hidden="true">
+  <a href="quem-somos.html">Quem somos</a>
+  <a href="produtos.html">Produtos</a>
+  <a href="downloads.html">Downloads</a>
+  <a href="fale-conosco.html">Fale Conosco</a>
+  <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+</div>
+
+<main>
+<section class="pag dl"><div class="wrap">
+  <h1 class="revela">Downloads</h1>
+  <p class="lead revela">Catálogo, normas e documentos prontos para a segurança da sua equipe. Tudo gratuito.</p>
+  <nav class="abas revela" aria-label="Seções de downloads">
+    <a href="#catalogo">Catálogo</a><a href="#normas">Normas Regulamentadoras</a><a href="#documentos">Documentos</a>
+  </nav>
+
+  <section class="bloco" id="catalogo">
+    <h2 class="revela">Catálogo</h2>
+    <div class="cat revela">
+      <button class="cat-capa" id="capaBtn" aria-label="Abrir o catálogo virtual">
+        <span class="livro"><img src="img/logo_branca.png" alt=""><b>Catálogo</b><i>2026</i></span>
+      </button>
+      <div class="cat-info">
+        <h3>Catálogo LIFT 2026</h3>
+        <p>Aventais, calçados, capacetes, trabalho em altura, luvas, máscaras, óculos, protetores auriculares, sinalização e uniformes, com o C.A. de cada item.</p>
+        <div class="acoes">
+          <a class="bt" id="baixarCat" href="#" download><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Baixar PDF</a>
+          <button class="bt sec" id="verCat"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Catálogo virtual</button>
+        </div>
+        <p class="nota-p" id="catNota"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="normas">
+    <div class="bloco-topo revela">
+      <h2>Normas Regulamentadoras</h2>
+      <label class="filtro"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="fNr" type="search" placeholder="Buscar NR por número ou assunto" aria-label="Buscar NR"></label>
+    </div>
+    <p class="nota-p revela">Textos oficiais e atualizados no site do Ministério do Trabalho e Emprego, onde você consulta e baixa cada norma.</p>
+    <div class="nrs-caixa" id="nrsCaixa"><div class="nrs" id="nrs"></div></div>
+    <button type="button" class="ver-nrs" id="verNrs" aria-expanded="false" aria-controls="nrsCaixa"><span>Ver todas as normas</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </section>
+
+  <section class="bloco" id="documentos">
+    <h2 class="revela">Documentos</h2>
+    <div class="docs">
+      <article class="doc revela">
+        <svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="M16 15h16M16 22h16M16 29h10"/><path d="m28 35 3 3 6-7"/></svg>
+        <h3>Ficha de entrega de EPI</h3>
+        <p>Gere as fichas com termo de recebimento e assinatura do colaborador. Escolha a função, coloque a logo da sua empresa e, se quiser, envie a planilha com a equipe toda.</p>
+        <button class="bt" id="abrirFicha">Gerar fichas</button>
+      </article>
+      <article class="doc revela">
+        <svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="3"/><path d="m15 15 2 2 4-4M15 25l2 2 4-4M15 35l2 2 4-4M25 15h8M25 25h8M25 35h8"/></svg>
+        <h3>Checklist de conferência de EPI</h3>
+        <p>Inspeção de segurança dos EPIs da equipe, com avaliação de Muito pobre a Ótimo. Escolha os tópicos que quer conferir e baixe pronto para imprimir.</p>
+        <button class="bt" id="abrirCheck">Montar checklist</button>
+      </article>
+    </div>
+
+  </section>
+</div></section>
+</main>
+
+
+<div class="pop" id="popNr" hidden role="dialog" aria-modal="true" aria-labelledby="nrTit">
+  <div class="pop-caixa">
+    <div class="pop-topo">
+      <div class="pop-tit"><b id="nrTit">NR</b><small id="nrSub"></small></div>
+      <label class="kw"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="kw" type="search" placeholder="Procurar palavra-chave" aria-label="Procurar palavra-chave" autocomplete="off"></label>
+      <div class="kw-nav"><span id="kwCont"></span><button type="button" id="kwAnt" aria-label="Ocorrência anterior">‹</button><button type="button" id="kwProx" aria-label="Próxima ocorrência">›</button></div>
+      <button class="pop-x" data-fecha aria-label="Fechar">×</button>
+    </div>
+    <div class="pop-corpo nr-texto" id="nrTexto"></div>
+    <div class="pop-pe"><a id="nrOficial" target="_blank" rel="noopener">Ver no site do Ministério do Trabalho ↗</a></div>
+  </div>
+</div>
+
+<div class="pop" id="popFicha" hidden role="dialog" aria-modal="true" aria-labelledby="fichaTit">
+  <div class="pop-caixa larga">
+    <div class="pop-topo"><div class="pop-tit"><b id="fichaTit">Ficha de entrega de EPI</b><small>Preencha e baixe em PDF</small></div><button class="pop-x" data-fecha aria-label="Fechar">×</button></div>
+    <div class="pop-corpo">
+    <div class="gerador" id="gerador">
+      <p class="aviso-legal">O documento a ser gerado pelo site é um modelo de referência e deve ser adaptado às características da empresa, às atividades desempenhadas pelos trabalhadores e aos riscos ocupacionais identificados. Sua utilização não dispensa o cumprimento integral das Normas Regulamentadoras e da legislação trabalhista vigente. Recomenda-se a revisão pelo profissional responsável pela Segurança e Saúde no Trabalho e, quando necessário, pela assessoria jurídica da empresa.</p>
+      <div class="ger-passo">
+        <h3><span>1</span>Informe os dados da sua empresa</h3>
+        <div class="emp-grade">
+          <div class="campos col">
+            <input id="gEmp" placeholder="Razão Social *" autocomplete="organization">
+            <input id="gCnpj" placeholder="CNPJ (opcional)" inputmode="numeric">
+          </div>
+          <div class="logo-campo">
+            <label class="drop" id="drop" tabindex="0">
+              <input type="file" id="gLogo" accept="image/png,image/jpeg,image/webp" hidden>
+              <img id="logoPrev" alt="Logomarca enviada" hidden>
+              <span id="logoTxt"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 20h14"/></svg>Logomarca<small>clique ou arraste</small></span>
+            </label>
+            <p class="formatos">Opcional.<br>Formatos aceitos:<br><b>PNG, JPG ou WEBP</b><br><button type="button" class="lnk" id="tiraLogo" hidden>Remover logo</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="ger-passo">
+        <h3><span>2</span>Qual a função dos colaboradores?</h3>
+        <div class="campos">
+          <select id="gFunc" aria-label="Função"></select>
+          <input id="gSetor" placeholder="Setor (opcional)">
+        </div>
+        <div class="tab-epi" id="tabEpi"></div>
+        <button class="add-epi" id="addEpi" type="button"><b>+</b> Adicionar EPI</button>
+        <p class="nota-p">Ao digitar o nome, aparecem os EPIs do nosso catálogo: escolha um e o C.A. é preenchido sozinho. Confira a lista com o técnico de segurança da sua empresa.</p>
+      </div>
+      <div class="ger-passo">
+        <h3><span>3</span>Colaboradores</h3>
+        <div class="seg" role="tablist">
+          <button type="button" class="on" data-m="um">Um colaborador</button><button type="button" data-m="planilha">Planilha com a equipe</button>
+        </div>
+        <div class="campos" id="mUm">
+          <input id="gNome" placeholder="Nome do colaborador (pode deixar em branco)">
+          <input id="gMat" placeholder="Matrícula (opcional)">
+        </div>
+        <div id="mPlan" hidden>
+          <label class="up"><input type="file" id="gPlan" accept=".xlsx,.xls,.csv" hidden><span id="planTxt">Enviar planilha (.xlsx ou .csv) com nome, matrícula e, se quiser, setor</span></label>
+          <button class="lnk" id="modeloPlan" type="button">Baixar planilha modelo</button>
+          <ul class="lista-col" id="listaCol"></ul>
+        </div>
+      </div>
+      <div class="ger-passo">
+        <h3><span>4</span>Gerar</h3>
+        <div class="previa" id="previa"></div>
+        <div class="acoes"><button class="bt" id="gerarPdf" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span id="gerarTxt">Baixar ficha em PDF (A4)</span></button></div>
+        <p class="nota-p" id="gerNota"></p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div class="pop" id="popCheck" hidden role="dialog" aria-modal="true" aria-labelledby="ckTit">
+  <div class="pop-caixa larga">
+    <div class="pop-topo"><div class="pop-tit"><b id="ckTit">Checklist de inspeção de EPI</b><small>Escolha os tópicos, revise e baixe em PDF</small></div><button class="pop-x" data-fecha aria-label="Fechar">×</button></div>
+    <div class="pop-corpo">
+    <div class="gerador">
+      <p class="aviso-legal">O documento a ser gerado pelo site é um modelo de referência e deve ser adaptado às características da empresa, às atividades desempenhadas pelos trabalhadores e aos riscos ocupacionais identificados. Sua utilização não dispensa o cumprimento integral das Normas Regulamentadoras e da legislação trabalhista vigente. Recomenda-se a revisão pelo profissional responsável pela Segurança e Saúde no Trabalho e, quando necessário, pela assessoria jurídica da empresa.</p>
+      <div class="ger-passo">
+        <h3><span>1</span>Informe os dados da inspeção</h3>
+        <div class="emp-grade">
+          <div class="campos">
+            <input id="cEmp" placeholder="Razão Social" autocomplete="organization">
+            <input id="cInsp" placeholder="Inspecionado por">
+            <input id="cSetor" placeholder="Setor">
+            <input id="cData" type="date" aria-label="Data da inspeção">
+          </div>
+          <div class="logo-campo">
+            <label class="drop" id="drop2" tabindex="0">
+              <input type="file" id="gLogo2" accept="image/png,image/jpeg,image/webp" hidden>
+              <img id="logoPrev2" alt="Logomarca enviada" hidden>
+              <span id="logoTxt2"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 20h14"/></svg>Logomarca<small>clique ou arraste</small></span>
+            </label>
+            <p class="formatos">Opcional.<br>Formatos aceitos:<br><b>PNG, JPG ou WEBP</b><br><button type="button" class="lnk" id="tiraLogo2" hidden>Remover logo</button></p>
+          </div>
+        </div>
+      </div>
+      <div class="ger-passo">
+        <h3><span>2</span>O que você quer inspecionar?</h3>
+        <div class="ck-barra"><span id="ckConta"></span><button type="button" class="lnk" id="ckTodos">Marcar todos</button></div>
+        <div class="ck-grade" id="ckTopicos"></div>
+        <div class="acoes"><button class="bt" id="ckGerar" type="button"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gerar checklist</button></div>
+        <p class="nota-p" id="ckNota"></p>
+      </div>
+      <div class="ger-passo" id="ckResult" hidden>
+        <h3><span>3</span>Revise o documento</h3>
+        <div class="previa" id="ckPrevia"></div>
+        <div class="acoes"><button class="bt" id="ckPdf" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Baixar checklist em PDF (A4)</button></div>
+        <p class="nota-p" id="ckNota2"></p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div class="livro-modal" id="livroModal" hidden>
+  <button class="fechar" id="fecharLivro" aria-label="Fechar catálogo">×</button>
+  <div class="livro-palco"><div id="livro"></div></div>
+  <div class="livro-nav">
+    <button id="pagAnt" aria-label="Página anterior">‹</button><span id="pagNum">1</span><button id="pagProx" aria-label="Próxima página">›</button>
+  </div>
+</div>
+
+
+<footer>
+  <div class="wrap rod">
+    <img src="img/logo_cinza.png" alt="LIFT EPI">
+    <p class="emp"><b>LIFT EQUIPAMENTOS DE PROTECAO LTDA</b><br>CNPJ 53.595.751/0001-64<br>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</p>
+    <p class="cont"><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a><br><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a><br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></p>
+  </div>
+</footer>
+
+<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Fale com nosso time pelo WhatsApp">
+  <span class="bola"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bal" d="M32 6a26 26 0 0 0-22.4 39.3L6 58l13.2-3.5A26 26 0 1 0 32 6Z"/><path class="seta" d="M70.8 500.5 58.1 370.4 532.1 150.9 563 664 431.3 722 277.1 579.3Z" transform="translate(18.3 12.2) scale(.045)"/></svg></span>
+  <span class="txt">Fale com nosso time.</span>
+</a>
+
+<script src="js/produtos-dados.js"></script>
+<script src="lift.js"></script>
+<script>
+{
+const esc=LIFT.esc;
+const carrega=(()=>{const m={};return src=>m[src]||(m[src]=new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=erro;document.head.appendChild(s)}))})();
+
+/* ================= CATÁLOGO ================= */
+const CATALOGO_PDF='docs/catalogo-lift-2026.pdf';
+const CATALOGO_PAGINAS=Array.from({length:17},(_,i)=>`catalogo/p${String(i+1).padStart(2,'0')}.webp`);
+const baixar=document.getElementById('baixarCat');
+baixar.href=CATALOGO_PDF;baixar.setAttribute('download','Catalogo-LIFT-2026.pdf');
+let livro=null;
+const modal=document.getElementById('livroModal'),pagNum=document.getElementById('pagNum');
+async function abreLivro(){
+  modal.hidden=false;document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>modal.classList.add('on'));
+  if(livro)return;
+  await carrega('js/page-flip.browser.js');
+  const el=document.getElementById('livro');
+  const cel=innerWidth<760;
+  /* o livro cabe inteiro na tela: altura disponível define a largura */
+  const H=innerHeight-210,pg=Math.min(H/1.414,cel?innerWidth-32:620);
+  el.style.width=Math.round(cel?pg:pg*2)+'px';
+  livro=new St.PageFlip(el,{width:Math.round(pg),height:Math.round(pg*1.414),size:'fixed',showCover:true,usePortrait:true,mobileScrollSupport:false,maxShadowOpacity:.5,flippingTime:1100,showPageCorners:true,drawShadow:true,swipeDistance:20});
+  livro.loadFromImages(CATALOGO_PAGINAS);
+  const total=livro.getPageCount();
+  const mostra=()=>{pagNum.textContent=(livro.getCurrentPageIndex()+1)+' / '+total};
+  livro.on('flip',mostra);mostra();
+}
+function fechaLivro(){modal.classList.remove('on');setTimeout(()=>{modal.hidden=true},300);document.body.style.overflow=''}
+document.getElementById('verCat').onclick=abreLivro;
+document.getElementById('capaBtn').onclick=abreLivro;
+document.getElementById('fecharLivro').onclick=fechaLivro;
+document.getElementById('pagAnt').onclick=()=>livro&&livro.flipPrev('bottom');
+document.getElementById('pagProx').onclick=()=>livro&&livro.flipNext('bottom');
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('livro-palco'))fechaLivro()});
+addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')fechaLivro();if(e.key==='ArrowRight')livro&&livro.flipNext('bottom');if(e.key==='ArrowLeft')livro&&livro.flipPrev('bottom')});
+
+/* ================= POP-UPS ================= */
+let popAberto=null,popVolta=null;
+function abrePop(id){
+  const p=document.getElementById(id);popVolta=document.activeElement;popAberto=p;
+  p.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>p.classList.add('on'));
+  setTimeout(()=>{const f=p.querySelector('input,select,button');f&&f.focus()},80);
+}
+function fechaPop(){
+  if(!popAberto)return;const p=popAberto;popAberto=null;
+  p.classList.remove('on');setTimeout(()=>{p.hidden=true},300);document.body.style.overflow='';popVolta&&popVolta.focus();
+}
+document.querySelectorAll('.pop').forEach(p=>{
+  p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-fecha]'))fechaPop()});
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&popAberto)fechaPop()});
+
+/* ================= NORMAS ================= */
+const BASE='https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/';
+const NRS=[
+ [1,'Disposições gerais e gerenciamento de riscos ocupacionais'],[2,'Inspeção prévia',1],[3,'Embargo e interdição'],
+ [4,'Serviços especializados em segurança e em medicina do trabalho (SESMT)'],[5,'Comissão interna de prevenção de acidentes (CIPA)'],
+ [6,'Equipamento de proteção individual (EPI)'],[7,'Programa de controle médico de saúde ocupacional (PCMSO)'],[8,'Edificações'],
+ [9,'Avaliação e controle das exposições ocupacionais a agentes físicos, químicos e biológicos'],[10,'Segurança em instalações e serviços em eletricidade'],
+ [11,'Transporte, movimentação, armazenagem e manuseio de materiais'],[12,'Segurança no trabalho em máquinas e equipamentos'],
+ [13,'Caldeiras, vasos de pressão, tubulações e tanques metálicos de armazenamento'],[14,'Fornos'],[15,'Atividades e operações insalubres'],
+ [16,'Atividades e operações perigosas'],[17,'Ergonomia'],[18,'Segurança e saúde no trabalho na indústria da construção'],[19,'Explosivos'],
+ [20,'Segurança e saúde no trabalho com inflamáveis e combustíveis'],[21,'Trabalhos a céu aberto'],[22,'Segurança e saúde ocupacional na mineração'],
+ [23,'Proteção contra incêndios'],[24,'Condições sanitárias e de conforto nos locais de trabalho'],[25,'Resíduos industriais'],[26,'Sinalização de segurança'],
+ [27,'Registro profissional do técnico de segurança do trabalho',1],[28,'Fiscalização e penalidades'],[29,'Segurança e saúde no trabalho portuário'],
+ [30,'Segurança e saúde no trabalho aquaviário'],[31,'Segurança e saúde no trabalho na agricultura, pecuária, silvicultura, exploração florestal e aquicultura'],
+ [32,'Segurança e saúde no trabalho em serviços de saúde'],[33,'Segurança e saúde nos trabalhos em espaços confinados'],
+ [34,'Condições e meio ambiente de trabalho na indústria da construção, reparação e desmonte naval'],[35,'Trabalho em altura'],
+ [36,'Segurança e saúde no trabalho em empresas de abate e processamento de carnes e derivados'],[37,'Segurança e saúde em plataformas de petróleo'],
+ [38,'Segurança e saúde no trabalho nas atividades de limpeza urbana e manejo de resíduos sólidos']
+];
+const urlNr=n=>n===1?BASE+'nr-1':n===37?'https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/ctpp-nrs/norma-regulamentadora-no-37-nr-37':BASE+`norma-regulamentadora-no-${n}-nr-${n}`;
+const nrsEl=document.getElementById('nrs');
+nrsEl.innerHTML=NRS.map(([n,t,rev])=>`<button type="button" class="nr${rev?' rev':''}" data-n="${n}" data-b="${esc(('nr '+n+' nr-'+n+' nr'+n+' '+t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase())}">
+  <b>NR-${n}</b><span>${esc(t)}</span><small>${rev?'Revogada':'Ler a norma'}</small></button>`).join('');
+
+/* leitor da NR: texto em nr/nr-XX.txt, busca com destaque e navegação */
+const nrTexto=document.getElementById('nrTexto'),kw=document.getElementById('kw'),kwCont=document.getElementById('kwCont');
+let nrAtual='',marcas=[],iMarca=-1;
+const semAc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function pintaTexto(txt){
+  /* parágrafos; títulos (linhas curtas em maiúsculas) e itens numerados ganham estilo */
+  return txt.split(/\n{1,}/).map(l=>l.trim()).filter(Boolean).map(l=>{
+    const e=esc(l);
+    if(l.length<90&&l===l.toUpperCase()&&/[A-ZÁ-Ú]/.test(l))return `<h4>${e}</h4>`;
+    const m=l.match(/^(\d+(?:\.\d+)*\.?)\s+(.*)$/);
+    if(m)return `<p><b>${esc(m[1])}</b> ${esc(m[2])}</p>`;
+    return `<p>${e}</p>`;
+  }).join('');
+}
+async function abreNr(n){
+  const t=NRS.find(x=>x[0]===n);
+  document.getElementById('nrTit').textContent='NR-'+n;document.getElementById('nrSub').textContent=t[1]+(t[2]?' (revogada)':'');
+  document.getElementById('nrOficial').href=urlNr(n);
+  kw.value='';kwCont.textContent='';marcas=[];iMarca=-1;
+  nrTexto.innerHTML='<p class="nota-p">Carregando o texto...</p>';
+  abrePop('popNr');
+  const arq='nr/nr-'+String(n).padStart(2,'0')+'.txt';
+  try{
+    const r=await fetch(arq);if(!r.ok)throw 0;
+    nrAtual=await r.text();nrTexto.innerHTML=pintaTexto(nrAtual);nrTexto.scrollTop=0;
+  }catch(e){
+    nrAtual='';nrTexto.innerHTML=`<div class="nr-vazio"><p>O texto da NR-${n} ainda está sendo incluído no site.</p><a class="bt sec" href="${urlNr(n)}" target="_blank" rel="noopener">Ler no site oficial ↗</a></div>`;
+  }
+}
+nrsEl.addEventListener('click',e=>{const b=e.target.closest('.nr');if(b)abreNr(+b.dataset.n)});
+function limpaMarcas(){nrTexto.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));nrTexto.normalize();marcas=[];iMarca=-1}
+function procura(){
+  limpaMarcas();
+  const termo=semAc(kw.value.trim());
+  if(termo.length<2||!nrAtual){kwCont.textContent='';return}
+  const nos=[];const w=document.createTreeWalker(nrTexto,NodeFilter.SHOW_TEXT);let no;while(no=w.nextNode())nos.push(no);
+  nos.forEach(no=>{
+    const orig=no.nodeValue,base=semAc(orig);let i=0,pos,frag=null,ult=0;
+    while((pos=base.indexOf(termo,i))>-1){
+      frag=frag||document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(orig.slice(ult,pos)));
+      const m=document.createElement('mark');m.textContent=orig.slice(pos,pos+termo.length);frag.appendChild(m);marcas.push(m);
+      ult=i=pos+termo.length;
+    }
+    if(frag){frag.appendChild(document.createTextNode(orig.slice(ult)));no.replaceWith(frag)}
+  });
+  if(marcas.length)vaiPara(0);else kwCont.textContent='Nenhuma ocorrência';
+}
+function vaiPara(i){
+  if(!marcas.length)return;
+  marcas[iMarca]&&marcas[iMarca].classList.remove('atual');
+  iMarca=(i+marcas.length)%marcas.length;
+  const m=marcas[iMarca];m.classList.add('atual');
+  m.scrollIntoView({block:'center',behavior:LIFT.reduz?'auto':'smooth'});
+  kwCont.textContent=(iMarca+1)+' de '+marcas.length;
+}
+let tProc;kw.addEventListener('input',()=>{clearTimeout(tProc);tProc=setTimeout(procura,220)});
+kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vaiPara(iMarca+(e.shiftKey?-1:1))}});
+document.getElementById('kwProx').onclick=()=>vaiPara(iMarca+1);document.getElementById('kwAnt').onclick=()=>vaiPara(iMarca-1);
+document.getElementById('fNr').addEventListener('input',e=>{
+  const p=e.target.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  nrsEl.querySelectorAll('.nr').forEach(a=>{a.hidden=!p.every(w=>a.dataset.b.includes(w))});
+  if(p.length&&!nrsAberto)abreNrs(true);else ajustaNrs();
+});
+
+/* duas fileiras à mostra; "Ver todas as normas" abre o resto com animação */
+const caixa=document.getElementById('nrsCaixa'),verNrs=document.getElementById('verNrs');
+let nrsAberto=false;
+function alturaFechada(){
+  const vis=[...nrsEl.querySelectorAll('.nr:not([hidden])')];if(!vis.length)return 0;
+  const tops=[...new Set(vis.map(b=>b.offsetTop))].sort((a,b)=>a-b);
+  if(tops.length<=2)return nrsEl.scrollHeight;
+  return tops[2]-12;
+}
+function ajustaNrs(){
+  const fechada=alturaFechada();
+  caixa.style.maxHeight=(nrsAberto?nrsEl.scrollHeight:fechada)+'px';
+  const sobra=nrsEl.scrollHeight>fechada+4;
+  verNrs.hidden=!sobra;caixa.classList.toggle('cortada',sobra&&!nrsAberto);
+}
+function abreNrs(abrir){
+  nrsAberto=abrir;caixa.classList.toggle('aberta',abrir);
+  verNrs.setAttribute('aria-expanded',abrir);verNrs.querySelector('span').textContent=abrir?'Ver menos normas':'Ver todas as normas';
+  ajustaNrs();
+  if(!abrir)document.getElementById('normas').scrollIntoView({behavior:'smooth',block:'start'});
+}
+verNrs.onclick=()=>abreNrs(!nrsAberto);
+addEventListener('resize',ajustaNrs);ajustaNrs();
+
+/* ================= FICHA DE ENTREGA DE EPI ================= */
+const FUNCOES={
+ 'Pedreiro / servente':['Capacete de segurança com jugular','Óculos de proteção','Protetor auricular tipo plug','Luva tricotada banhada em látex','Luva de raspa','Botina de segurança com biqueira','Respirador PFF2'],
+ 'Eletricista':['Capacete classe B com jugular','Óculos de proteção','Luva isolante de borracha','Luva de cobertura (vaqueta)','Botina de segurança para eletricista (sem partes metálicas)','Camisa de proteção NR-10','Calça de proteção NR-10'],
+ 'Carpinteiro':['Capacete de segurança com jugular','Óculos de proteção','Protetor auricular tipo plug','Luva de vaqueta','Botina de segurança com biqueira','Respirador PFF2'],
+ 'Serralheiro / soldador':['Máscara de solda com escurecimento automático','Óculos de proteção','Avental de raspa','Mangote de raspa','Luva de raspa','Perneira de raspa','Botina de segurança com biqueira','Protetor auricular tipo plug','Respirador PFF2'],
+ 'Mecânico':['Óculos de proteção','Luva nitrílica','Luva tátil PU','Protetor auricular tipo plug','Botina de segurança com biqueira'],
+ 'Limpeza e serviços gerais':['Luva de látex com forro','Bota de PVC','Avental de PVC','Óculos de proteção','Máscara PFF2','Sapato antiderrapante'],
+ 'Manipulação de alimentos':['Touca descartável','Máscara descartável','Luva nitrílica descartável','Avental de PVC','Bota de PVC branca'],
+ 'Logística e almoxarifado':['Capacete de segurança','Colete refletivo','Luva tátil PU','Botina de segurança com biqueira','Protetor auricular tipo plug','Óculos de proteção'],
+ 'Trabalho em altura':['Cinto de segurança tipo paraquedista','Talabarte duplo com absorvedor de energia','Trava-quedas','Capacete de segurança com jugular','Luva tátil PU','Botina de segurança com biqueira'],
+ 'Agro e fazendas':['Chapéu árabe','Óculos de proteção','Luva nitrílica','Avental impermeável','Bota de PVC','Respirador semifacial com filtro','Perneira'],
+ 'Saúde e beleza':['Luva nitrílica descartável','Máscara descartável','Óculos de proteção','Avental descartável','Touca descartável'],
+ 'Outra função':[]
+};
+const $=id=>document.getElementById(id);
+const gFunc=$('gFunc'),tab=$('tabEpi');
+gFunc.innerHTML='<option value="" disabled selected>Escolha a função *</option>'+Object.keys(FUNCOES).map(f=>`<option>${esc(f)}</option>`).join('');
+$('abrirFicha').onclick=()=>abrePop('popFicha');
+
+/* catálogo para as sugestões (nome + C.A.) */
+const CAT=LIFT.PRODUTOS;
+const sa=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let epis=[];
+function linhaHtml(e,i){return `<div class="te-l" data-i="${i}">
+    <div class="ac"><input data-k="item" value="${esc(e.item)}" placeholder="Digite o EPI" aria-label="EPI" autocomplete="off"><div class="ac-lista" hidden></div></div>
+    <input data-k="ca" value="${esc(e.ca)}" placeholder="C.A." inputmode="numeric" aria-label="C.A.">
+    <input data-k="qtd" value="${esc(e.qtd)}" placeholder="Qtd" inputmode="numeric" aria-label="Quantidade">
+    <button type="button" data-rm aria-label="Remover">×</button></div>`}
+function desenhaEpis(){
+  tab.innerHTML=epis.length?`<div class="te-h"><span>Descrição do EPI</span><span>C.A.</span><span>Qtd</span><span></span></div>`+epis.map(linhaHtml).join(''):'';
+  previa();
+}
+gFunc.onchange=()=>{epis=FUNCOES[gFunc.value].map(item=>({item,ca:'',qtd:'1'}));if(!epis.length)epis=[{item:'',ca:'',qtd:'1'}];desenhaEpis()};
+function mostraSug(inp){
+  const lista=inp.nextElementSibling,t=sa(inp.value.trim());
+  if(t.length<2){lista.hidden=true;return}
+  const p=t.split(/\s+/);
+  const hits=CAT.filter(x=>p.every(w=>sa(x.n).includes(w))).slice(0,7);
+  if(!hits.length){lista.hidden=true;return}
+  lista.innerHTML=hits.map((x,j)=>`<button type="button" data-j="${CAT.indexOf(x)}"${j===0?' class="on"':''}><span>${esc(x.n)}</span><small>${x.ca?'C.A. '+esc(x.ca):'sem C.A. no catálogo'}</small></button>`).join('');
+  lista.hidden=false;
+}
+function escolhe(inp,j){
+  const x=CAT[j],l=inp.closest('.te-l'),i=+l.dataset.i;
+  epis[i].item=x.n;inp.value=x.n;
+  if(x.ca){epis[i].ca=x.ca;l.querySelector('[data-k=ca]').value=x.ca;l.querySelector('[data-k=ca]').classList.add('auto');setTimeout(()=>l.querySelector('[data-k=ca]').classList.remove('auto'),1200)}
+  inp.nextElementSibling.hidden=true;previa();
+}
+tab.addEventListener('input',e=>{const t=e.target,l=t.closest('.te-l');if(!l||!t.dataset.k)return;epis[+l.dataset.i][t.dataset.k]=t.value;if(t.dataset.k==='item')mostraSug(t);previa()});
+tab.addEventListener('focusin',e=>{if(e.target.dataset.k==='item')mostraSug(e.target)});
+tab.addEventListener('focusout',e=>{if(e.target.dataset.k==='item'){const ls=e.target.nextElementSibling;setTimeout(()=>{if(!ls.contains(document.activeElement))ls.hidden=true},150)}});
+tab.addEventListener('mousedown',e=>{const b=e.target.closest('.ac-lista button');if(b){e.preventDefault();escolhe(b.closest('.ac').querySelector('input'),+b.dataset.j)}});
+tab.addEventListener('keydown',e=>{
+  const t=e.target;if(t.dataset.k!=='item')return;const ls=t.nextElementSibling;if(ls.hidden)return;
+  const bs=[...ls.querySelectorAll('button')];let k=bs.findIndex(b=>b.classList.contains('on'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[k]&&bs[k].classList.remove('on');k=(k+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[k].classList.add('on');bs[k].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'&&bs[k]){e.preventDefault();escolhe(t,+bs[k].dataset.j)}
+  if(e.key==='Escape'){e.stopPropagation();ls.hidden=true}
+});
+tab.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){epis.splice(+b.closest('.te-l').dataset.i,1);desenhaEpis()}});
+$('addEpi').onclick=()=>{epis.push({item:'',ca:'',qtd:'1'});desenhaEpis();const ls=tab.querySelectorAll('.te-l');const u=ls[ls.length-1];u.classList.add('nova');u.querySelector('input').focus()};
+
+/* logo: clicar ou arrastar (a mesma logo vale para a ficha e para o checklist) */
+let logo=null;
+const DROPS=[];
+function mostraLogos(){DROPS.forEach(s=>{const has=!!logo;$('logoPrev'+s).hidden=!has;if(has)$('logoPrev'+s).src=logo.url;$('logoTxt'+s).hidden=has;$('tiraLogo'+s).hidden=!has;$('drop'+s).classList.toggle('tem',has)});previa();if(window.previaCk)previaCk()}
+function lerLogo(f,nota){
+  if(!f||!/^image\/(png|jpe?g|webp)$/.test(f.type)){nota.textContent='Logo: use PNG, JPG ou WEBP.';return}
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);logo={url:c.toDataURL('image/png'),w:c.width,h:c.height};nota.textContent='';mostraLogos();
+  };im.src=r.result};r.readAsDataURL(f);
+}
+function ligaDrop(s,nota){
+  DROPS.push(s);const drop=$('drop'+s),inp=$('gLogo'+s);
+  inp.onchange=e=>lerLogo(e.target.files[0],nota);
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('sobre')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('sobre')}));
+  drop.addEventListener('drop',e=>lerLogo(e.dataTransfer.files[0],nota));
+  $('tiraLogo'+s).onclick=()=>{logo=null;DROPS.forEach(x=>$('gLogo'+x).value='');mostraLogos()};
+}
+ligaDrop('',$('gerNota'));
+
+/* caixa da logo no PDF: sempre reservada; vazia se não houver logo */
+function caixaLogo(doc,x,y,w,h){
+  doc.setDrawColor(215);doc.setLineWidth(.25);doc.roundedRect(x,y,w,h,1.5,1.5);
+  if(logo){const k=Math.min((w-4)/logo.w,(h-4)/logo.h),lw=logo.w*k,lh=logo.h*k;doc.addImage(logo.url,'PNG',x+(w-lw)/2,y+(h-lh)/2,lw,lh)}
+  else{doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(190);doc.text('LOGO DA EMPRESA',x+w/2,y+h/2+1,{align:'center'});doc.setTextColor(30)}
+}
+
+/* colaboradores */
+let modo='um',equipe=[];
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  modo=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('mUm').hidden=modo!=='um';$('mPlan').hidden=modo!=='planilha';previa();
+});
+['gEmp','gCnpj','gNome','gMat','gSetor'].forEach(id=>$(id).addEventListener('input',previa));
+$('gPlan').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  $('planTxt').textContent='Lendo planilha...';
+  try{
+    await carrega('js/xlsx.core.min.js');
+    const wb=XLSX.read(await f.arrayBuffer(),{raw:/\.csv$/i.test(f.name)});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false}).filter(r=>r.some(c=>String(c).trim()));
+    let iN=0,iM=1,iS=-1,ini=0;
+    const h=rows[0]?rows[0].map(sa):[];
+    const hn=h.findIndex(c=>c.includes('nome')),hm=h.findIndex(c=>c.includes('matr')||c.includes('registro')),hs=h.findIndex(c=>c.includes('setor'));
+    if(hn>=0){iN=hn;iM=hm;iS=hs;ini=1}
+    equipe=rows.slice(ini).map(r=>({nome:String(r[iN]??'').trim(),mat:iM>=0?String(r[iM]??'').trim():'',setor:iS>=0?String(r[iS]??'').trim():''})).filter(x=>x.nome);
+    $('planTxt').textContent=`${f.name}: ${equipe.length} colaborador${equipe.length===1?'':'es'} (trocar)`;
+    $('listaCol').innerHTML=equipe.slice(0,5).map(x=>`<li>${esc(x.nome)}${x.mat?` <small>${esc(x.mat)}</small>`:''}</li>`).join('')+(equipe.length>5?`<li class="mais">e mais ${equipe.length-5}</li>`:'');
+  }catch(err){equipe=[];$('planTxt').textContent='Não consegui ler essa planilha. Use .xlsx ou .csv com as colunas Nome e Matrícula.'}
+  previa();
+};
+$('modeloPlan').onclick=async()=>{
+  await carrega('js/xlsx.core.min.js');
+  const ws=XLSX.utils.aoa_to_sheet([['Nome','Matrícula','Setor'],['Maria da Silva','0001','Obra'],['João Souza','0002','Almoxarifado']]);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Colaboradores');XLSX.writeFile(wb,'modelo-colaboradores-LIFT.xlsx');
+};
+const lista=()=>modo==='planilha'?equipe:[{nome:$('gNome').value.trim(),mat:$('gMat').value.trim(),setor:''}];
+
+/* texto da ficha (definido pelo Ian em 25/12/2026) */
+const TERMO_ABERTURA='Declaro que recebi gratuitamente da empresa os Equipamentos de Proteção Individual (EPIs) relacionados neste formulário, em condições adequadas de uso, destinados à proteção contra os riscos ocupacionais relacionados às atividades que desempenho.';
+const TERMO_CIENCIA='Declaro estar ciente das disposições dos artigos 166 e 167 da Consolidação das Leis do Trabalho (CLT) e da Norma Regulamentadora nº 06 (NR-06), comprometendo-me a:';
+const TERMO_ITENS=[
+ ['I','Utilizar corretamente os equipamentos fornecidos, exclusivamente para a finalidade a que se destinam e durante a execução das atividades que exijam sua utilização;'],
+ ['II','Cumprir as orientações e determinações da empresa quanto ao uso adequado dos EPIs, observando os procedimentos de segurança e saúde no trabalho;'],
+ ['III','Responsabilizar-me pela limpeza, guarda e conservação dos equipamentos, conforme as orientações recebidas e as disposições da NR-06;'],
+ ['IV','Comunicar imediatamente à empresa qualquer dano, extravio ou alteração que torne o equipamento impróprio para utilização;'],
+ ['V','Solicitar a substituição do equipamento sempre que apresentar condições que comprometam sua eficácia de proteção.']
+];
+const TERMO_FIM=['Declaro, ainda, estar ciente de que a recusa injustificada ao cumprimento das obrigações legais relativas à utilização dos equipamentos poderá constituir ato faltoso, nos termos do artigo 158 da CLT e da legislação aplicável.',
+ 'A empresa permanece responsável pelo cumprimento de suas obrigações legais, especialmente quanto ao fornecimento gratuito de EPI adequado aos riscos ocupacionais, orientação, treinamento, exigência de uso e substituição dos equipamentos, conforme estabelecido na NR-06.'];
+const TITULO='FICHA DE ENTREGA DE EQUIPAMENTO DE PROTEÇÃO INDIVIDUAL – EPI';
+const RODAPE='LIFT Equipamentos de Proteção  |  (63) 9 9266-8827  |  @lift.epis';
+
+function previa(){
+  const emp=$('gEmp').value.trim(),cnpj=$('gCnpj').value.trim(),c=lista()[0]||{nome:'',mat:'',setor:''},func=gFunc.value||'',setor=c.setor||$('gSetor').value.trim();
+  const linhas=epis.filter(e=>e.item.trim());const vazias=Math.max(0,14-linhas.length);
+  const cp=(r,v,cl='')=>`<span class="${cl}">${r}: <u>${esc(v)||'&nbsp;'}</u></span>`;
+  $('previa').innerHTML=`<div class="folha a4">
+    <div class="f-top"><div class="f-logo">${logo?`<img src="${logo.url}" alt="">`:'<span>LOGO DA EMPRESA</span>'}</div><h5>FICHA DE ENTREGA DE EQUIPAMENTO<br>DE PROTEÇÃO INDIVIDUAL – EPI</h5></div>
+    <h6>1. IDENTIFICAÇÃO DA EMPRESA</h6><div class="f-dados">${cp('Empresa',emp,'l')}${cp('CNPJ',cnpj)}</div>
+    <h6>2. IDENTIFICAÇÃO DO COLABORADOR</h6><div class="f-dados">${cp('Nome',c.nome,'l')}${cp('Matrícula',c.mat)}${cp('Função',func)}${cp('Setor',setor,'l')}</div>
+    <h6>3. TERMO DE RECEBIMENTO E RESPONSABILIDADE</h6>
+    <p>${TERMO_ABERTURA}</p><p>${TERMO_CIENCIA}</p><ol class="romano">${TERMO_ITENS.map(([n,t])=>`<li><b>${n} –</b> ${t}</li>`).join('')}</ol>${TERMO_FIM.map(t=>`<p>${t}</p>`).join('')}
+    <h6>4. LOCAL, DATA E ASSINATURAS</h6>
+    <div class="f-dados">${cp('Local','','')}<span>Data: <u>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u></span></div>
+    <div class="f-ass"><span>Assinatura do colaborador</span><span>Assinatura do responsável pela entrega</span></div>
+    <div class="f-rod">${RODAPE}</div>
+  </div>
+  <div class="folha a4 p2">
+    <h6>5. RELAÇÃO DOS EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL ENTREGUES</h6>
+    <table><thead><tr><th>Descrição do EPI</th><th>CA</th><th>Qtd.</th><th>Data da entrega</th><th>Assinatura</th></tr></thead><tbody>
+    ${linhas.map(e=>`<tr><td>${esc(e.item)}</td><td>${esc(e.ca)}</td><td>${esc(e.qtd)}</td><td></td><td></td></tr>`).join('')}${'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>'.repeat(vazias)}
+    </tbody></table>
+    <div class="f-rod">${RODAPE}</div>
+  </div>`;
+  const n=modo==='planilha'?equipe.length:1;
+  $('gerarTxt').textContent=n>1?`Baixar ${n} fichas em PDF (A4)`:'Baixar ficha em PDF (A4)';
+}
+
+$('gerarPdf').onclick=async()=>{
+  const nota=$('gerNota');
+  const emp=$('gEmp').value.trim();
+  if(!emp){nota.textContent='Preencha a Razão Social.';$('gEmp').focus();return}
+  if(!gFunc.value){nota.textContent='Escolha a função.';gFunc.focus();return}
+  const itens=epis.filter(e=>e.item.trim());
+  if(!itens.length){nota.textContent='Inclua pelo menos um EPI.';return}
+  const pessoas=lista();
+  if(modo==='planilha'&&!pessoas.length){nota.textContent='Envie a planilha com os colaboradores.';return}
+  nota.textContent='Gerando...';
+  await carrega('js/jspdf.umd.min.js');
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const cnpj=$('gCnpj').value.trim(),func=gFunc.value,setorPad=$('gSetor').value.trim();
+  const W=210,M=18,L=W-2*M,VERDE=[1,160,62],FUNDO=[1,200,75];
+  const pt=s=>s*.3528;
+  let y;
+  const rodape=()=>{doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(165);doc.text(RODAPE,W/2,289,{align:'center'});doc.setTextColor(30)};
+  const novaPag=()=>{rodape();doc.addPage();y=20};
+  const precisa=h=>{if(y+h>278)novaPag()};
+  const secao=t=>{precisa(14);y+=4;doc.setFillColor(236,250,241);doc.rect(M,y-4.6,L,7,'F');doc.setFillColor(...FUNDO);doc.rect(M,y-4.6,1.4,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...VERDE);doc.text(t,M+4,y);doc.setTextColor(30);y+=7};
+  const campo=(rot,val,x,w)=>{doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(rot,x,y);const lx=x+doc.getTextWidth(rot)+2;doc.setFont('helvetica','normal');if(val)doc.text(doc.splitTextToSize(val,x+w-lx-1)[0],lx+1,y-.6);doc.setDrawColor(160);doc.setLineWidth(.2);doc.line(lx,y+1,x+w,y+1)};
+  const par=(t,ind=0,fs=9.3)=>{doc.setFont('helvetica','normal');doc.setFontSize(fs);const ls=doc.splitTextToSize(t,L-ind);const h=ls.length*pt(fs)*1.45;precisa(h+2);doc.text(ls,M+ind,y,{lineHeightFactor:1.45,align:'justify',maxWidth:L-ind});y+=h+1.8};
+  pessoas.forEach((p,ix)=>{
+    if(ix){rodape();doc.addPage()}
+    y=16;
+    /* cabeçalho: caixa da logo + título */
+    caixaLogo(doc,M,y-4,38,22);
+    doc.setFont('helvetica','bold');doc.setFontSize(13);
+    doc.text(['FICHA DE ENTREGA DE EQUIPAMENTO','DE PROTEÇÃO INDIVIDUAL – EPI'],M+44,y+4.5,{lineHeightFactor:1.35});
+    y+=21;doc.setDrawColor(...FUNDO);doc.setLineWidth(.8);doc.line(M,y,W-M,y);y+=6;
+    secao('1. IDENTIFICAÇÃO DA EMPRESA');
+    campo('Empresa:',emp,M,L);y+=8;campo('CNPJ:',cnpj,M,90);y+=5;
+    secao('2. IDENTIFICAÇÃO DO COLABORADOR');
+    campo('Nome:',p.nome,M,L);y+=8;campo('Matrícula:',p.mat,M,64);campo('Função:',func,M+70,L-70);y+=8;campo('Setor:',p.setor||setorPad,M,L);y+=5;
+    secao('3. TERMO DE RECEBIMENTO E RESPONSABILIDADE');
+    par(TERMO_ABERTURA);par(TERMO_CIENCIA);
+    TERMO_ITENS.forEach(([n,t])=>{doc.setFont('helvetica','bold');doc.setFontSize(9.3);const ls=doc.splitTextToSize(t,L-12);precisa(ls.length*pt(9.3)*1.45+1);doc.text(n+' –',M+3,y);doc.setFont('helvetica','normal');doc.text(ls,M+12,y,{lineHeightFactor:1.45,align:'justify',maxWidth:L-12});y+=ls.length*pt(9.3)*1.45+1.4});
+    y+=1;TERMO_FIM.forEach(t=>par(t));
+    secao('4. LOCAL, DATA E ASSINATURAS');
+    precisa(30);
+    campo('Local:',' ',M,105);doc.setFont('helvetica','bold');doc.text('Data:',M+112,y);doc.setFont('helvetica','normal');doc.text('____ / ____ / ________',M+123,y);y+=17;
+    doc.setDrawColor(110);doc.setLineWidth(.3);doc.line(M,y,M+80,y);doc.line(W-M-80,y,W-M,y);
+    doc.setFontSize(8.5);doc.text('Assinatura do colaborador',M+40,y+4.5,{align:'center'});doc.text('Assinatura do responsável pela entrega',W-M-40,y+4.5,{align:'center'});y+=9;
+    /* página 2: relação dos EPIs entregues, com linhas para as próximas entregas */
+    rodape();doc.addPage();y=16;
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('FICHA DE ENTREGA DE EPI',M,y);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(110);
+    doc.text(doc.splitTextToSize([emp,p.nome&&('Colaborador: '+p.nome),p.mat&&('Matrícula: '+p.mat)].filter(Boolean).join('   |   '),L-50)[0]||'',W-M,y,{align:'right'});doc.setTextColor(30);
+    y+=3;doc.setDrawColor(...FUNDO);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=4;
+    secao('5. RELAÇÃO DOS EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL ENTREGUES');
+    const cols=[[M,72,'Descrição do EPI'],[M+72,20,'CA'],[M+92,13,'Qtd.'],[M+105,28,'Data da entrega'],[M+133,L-133,'Assinatura']];
+    const cab=()=>{const h=8;doc.setFillColor(236,250,241);doc.rect(M,y,L,h,'F');doc.setDrawColor(200);doc.setLineWidth(.2);doc.rect(M,y,L,h);doc.setFont('helvetica','bold');doc.setFontSize(8.6);cols.forEach(([x,w,t])=>{doc.text(t,x+2,y+5.2);if(x>M)doc.line(x,y,x,y+h)});y+=h;doc.setFont('helvetica','normal')};
+    const linha=(e)=>{
+      doc.setFontSize(8.6);
+      const ls=e?doc.splitTextToSize(e.item,68):[''];const caL=e?doc.splitTextToSize(e.ca||'',17):[''];
+      const h=Math.max(8,Math.max(ls.length,caL.length)*3.6+3.6);
+      if(y+h>279){rodape();doc.addPage();y=18;cab()}
+      if(e){doc.text(ls,M+2,y+5,{lineHeightFactor:1.2});doc.text(caL,M+74,y+5,{lineHeightFactor:1.2});doc.text(e.qtd||'',M+94,y+5)}
+      doc.setDrawColor(200);doc.setLineWidth(.2);doc.rect(M,y,L,h);cols.slice(1).forEach(([x])=>doc.line(x,y,x,y+h));y+=h;
+    };
+    cab();itens.forEach(linha);
+    while(y+8<=279)linha(null); /* completa a folha com linhas em branco para as próximas entregas */
+  });
+  rodape();
+  const nomeArq='ficha-entrega-epi-'+sa(func).replace(/[^a-z0-9]+/g,'-')+'.pdf';
+  try{doc.save(nomeArq);nota.textContent=`Pronto: ${pessoas.length} ficha${pessoas.length>1?'s':''} em A4.`}
+  catch(err){nota.textContent='O navegador bloqueou o download.'}
+};
+previa();
+/* ================= CHECKLIST DE INSPEÇÃO DE EPI ================= */
+const CK=[
+ {id:'resp',t:'Proteção respiratória',ic:'M7 8.2 12 5.5l5 2.7v4.6c0 2.9-2.2 5.2-5 5.2s-5-2.3-5-5.2z|M3.6 14.8a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 0 0-5.2 0z|M15.2 14.8a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 0 0-5.2 0z|M7 9.2 3.8 7.4|M17 9.2l3.2-1.8|M10.6 14.4h2.8',q:['Está usando a proteção respiratória, quando necessário?','A máscara é guardada adequadamente?','A máscara está em boas condições (sem rasgos, furos e limpa)?','Os filtros estão em bom estado?','O funcionário sabe colocar a máscara de maneira correta?','A barba do funcionário está em tamanho que permite a vedação?','Sabe fazer o teste para verificar se a máscara está vedando?','Sabe como higienizá-la e quando trocá-la?']},
+ {id:'aud',t:'Proteção auditiva',ic:'M5 13.5V11a7 7 0 0 1 14 0v2.5|M3.5 13.2c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7v5.6c0 .4-.3.7-.7.7H5.2A1.7 1.7 0 0 1 3.5 17.8z|M20.5 13.2c0-.4-.3-.7-.7-.7h-2.6c-.4 0-.7.3-.7.7v5.6c0 .4.3.7.7.7h1.6c.9 0 1.7-.8 1.7-1.7z',q:['Está usando o protetor auditivo, quando necessário?','Utiliza o protetor adequado (plug de inserção ou abafador tipo concha)?','Guarda o protetor em local adequado?','Sabe como higienizá-lo?','As conchas ou espumas do protetor tipo concha estão em bom estado de conservação?','O protetor auricular está sendo utilizado adequadamente?']},
+ {id:'olhos',t:'Proteção para os olhos',sub:'Impacto, respingos e projeções',ic:'M2.8 9.2h18.4v2.6a3.9 3.9 0 0 1-3.9 3.9h-1.1a3.4 3.4 0 0 1-3-1.8L12 12.4l-1.2 1.5a3.4 3.4 0 0 1-3 1.8H6.7a3.9 3.9 0 0 1-3.9-3.9z|M2.8 9.2 1.6 8|M21.2 9.2l1.2-1.2|M6 11.4l1.4-1.2|M15.6 11.4l1.4-1.2',q:['Está usando os óculos de proteção, quando necessário?','Hastes e elásticos estão em bom estado de conservação?','Lentes, protetores laterais e armação estão em bom estado (sem trincas ou arranhões)?','Utiliza os óculos recomendados para a atividade?','Os óculos são guardados em local adequado?']},
+ {id:'facial',t:'Protetor facial',sub:'Solda, respingos e projeções',ic:'M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v1.5h-15V6A1.5 1.5 0 0 1 6 4.5z|M5.2 7.5h13.6v6.3a6.8 6.8 0 0 1-13.6 0z|M8.4 10.5l2-1.5|M8.6 13.4l4-3',q:['Está usando o protetor facial, quando necessário?','O visor está em bom estado de conservação (sem arranhões graves ou trincas)?','As presilhas estão em bom estado?','Possui todos os rebites?','Utiliza o protetor recomendado pela Segurança do Trabalho?','Guarda o protetor em local adequado?']},
+ {id:'cabeca',t:'Proteção para a cabeça',ic:'M2.8 17.2h18.4|M4.6 17.2V15a7.4 7.4 0 0 1 14.8 0v2.2|M10 8V5.6c0-.4.3-.6.6-.6h2.8c.3 0 .6.2.6.6V8|M12 5v5.6|M7.4 11.2a5 5 0 0 1 1.8-2.4',q:['Está usando o capacete, quando necessário?','Como está a higienização interna do capacete?','Como está a higienização da carneira?','O capacete está em bom estado (sem trincas e avarias)?','Os trabalhadores de cabelos compridos utilizam meios para prendê-los ou protegê-los?']},
+ {id:'pernas',t:'Proteção para as pernas',ic:'M9.2 2.8h5.6c.7 0 1.2.5 1.2 1.2v11.6l-1.6 5.6H9.6L8 15.6V4c0-.7.5-1.2 1.2-1.2z|M5.6 7h12.8|M5.6 12.2h12.8|M10.2 17.4h3.6',q:['O funcionário está usando perneiras, quando necessário?','As perneiras estão em condições de uso (sem cortes, rasgos ou furos)?','Os velcros estão em bom estado?']},
+ {id:'pes',t:'Proteção para os pés',ic:'M6.5 3.5h5.2v7.2l6.5 2.6a2.4 2.4 0 0 1 1.5 2.2V17.5H6.5z|M5.8 17.5h14.4v1.6a1.4 1.4 0 0 1-1.4 1.4H7.2a1.4 1.4 0 0 1-1.4-1.4z|M8.6 8.2h3.1|M8.6 11h3.1|M14.2 13.7v3.8',q:['O funcionário está usando calçado de segurança, quando necessário?','Utiliza o calçado de segurança recomendado para a função ou tarefa?','O corpo do calçado está sem descosturas, cortes, rasgos ou furos, e os cadarços ou elásticos estão em boas condições?','O solado está em bom estado (sem trincas ou desgaste)?']},
+ {id:'bracos',t:'Proteção para os braços',ic:'M3.8 15.6 13.4 6l4.6 4.6-9.6 9.6z|M5.7 13.7l4.6 4.6|M11.5 7.9l4.6 4.6|M15.4 4l4.6 4.6',q:['O funcionário da fundição está com camisa de manga comprida?','O soldador usa luvas de cano longo?','Os operadores de máquinas trabalham de mangas curtas?']},
+ {id:'maos',t:'Proteção para as mãos',ic:'M7.2 21v-3.4L4.6 13.1a1.5 1.5 0 0 1 2.5-1.6l1.2 1.7V6a1.4 1.4 0 0 1 2.8 0v5V4.5a1.4 1.4 0 0 1 2.8 0V11V5.6a1.4 1.4 0 0 1 2.8 0V11.6V8.4a1.4 1.4 0 0 1 2.8 0v5.8a6.6 6.6 0 0 1-2.9 5.4V21|M7.2 18.2h10.6',q:['Está usando luvas, quando necessário?','As luvas estão em condições de uso (sem descosturas, cortes, rasgos ou furos)?','O tipo de luva é o recomendado pela Segurança do Trabalho para a tarefa?']},
+ {id:'corpo',t:'Proteção para o corpo',ic:'M8.4 3 4.8 5.2V20h5.4v-5.8h3.6V20h5.4V5.2L15.6 3l-1.9 4.1h-3.4z|M4.8 11.2h5.4|M13.8 11.2h5.4|M4.8 14.6h5.4|M13.8 14.6h5.4',q:['Os trabalhadores usam trajes adequados para o trabalho?','Os trabalhadores usam aventais e outros meios de proteção contra respingos, quando necessário?','As roupas e aventais estão em condições de uso (sem rasgos ou furos)?','Cordões e botões das roupas e aventais estão íntegros e a roupa não está rasgada?','Usam avental de segurança em esmeril, solda elétrica, vazamento de fornos, lingotamento etc.?','Os trabalhadores trabalham de anéis, colares, correntinhas, pulseiras etc.?']},
+ {id:'quedas',t:'Proteção contra quedas',ic:'M12 2.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z|M7.4 8.6h9.2l-1.3 6.6H8.7z|M8.7 15.2 7.3 21.4|M15.3 15.2l1.4 6.2|M7.9 9.1l7.8 5.6|M16.1 9.1l-7.8 5.6|M12 8.6V5.8',q:['O cinto de segurança está em bom estado de conservação?','As costuras do cinto apresentam irregularidades que ofereçam risco (soltas, arrebentadas etc.)?','As fivelas, argolas, ganchos e aros de ancoragem apresentam irregularidades?','Os rebites apresentam irregularidades?','O talabarte está em bom estado de conservação?','A corda ou correia de polipropileno está desfiada?']},
+ {id:'guarda',t:'Inspeção, guarda e conservação',ic:'M9 3.6h6c.4 0 .7.3.7.7v1.9c0 .4-.3.7-.7.7H9a.7.7 0 0 1-.7-.7V4.3c0-.4.3-.7.7-.7z|M8.3 5H6.4c-.8 0-1.4.6-1.4 1.4v13.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V6.4c0-.8-.6-1.4-1.4-1.4h-1.9|M8.6 13.6l2.4 2.4 4.6-5',q:['Os trabalhadores inspecionam os EPIs com regularidade?','Os EPIs são devolvidos à empresa para substituição?','Os EPIs inadequados, gastos ou defeituosos são substituídos imediatamente?','A empresa possui ficha individual de controle de fornecimento de EPI para todos os trabalhadores, corretamente preenchida?','O almoxarifado possui estoque suficiente de EPIs para a troca?','Há EPIs danificados propositalmente pelos trabalhadores?','Os EPIs são devolvidos à empresa no desligamento do empregado?']}
+];
+const NOTAS=[
+ {k:'Muito pobre',c:[230,57,70],a:'Tomar ação imediata'},
+ {k:'Pobre',c:[226,64,170],a:'Abrir ocorrência corretiva'},
+ {k:'Regular',c:[246,190,0],a:'Abrir ocorrência preventiva'},
+ {k:'Bom',c:[1,200,75],a:'Realizar acompanhamento'},
+ {k:'Ótimo',c:[0,129,58],a:'Manter padrão'},
+ {k:'N/A',c:[167,169,172],a:'Não se aplica'}
+];
+const rgb=c=>`rgb(${c.join(',')})`;
+const ckSel=new Set();
+const ckGrade=$('ckTopicos');
+ckGrade.innerHTML=CK.map(s=>`<label class="ck-top"><input type="checkbox" value="${s.id}"><span class="ck-ic"><svg viewBox="0 0 24 24">${s.ic.split('|').map(p=>`<path d="${p}"/>`).join('')}</svg></span><span class="ck-tx"><b>${esc(s.t)}</b><small>${s.q.length} itens${s.sub?' · '+esc(s.sub):''}</small></span><i class="ck-ok"></i></label>`).join('');
+function contaCk(){
+  const n=ckSel.size,itens=CK.filter(s=>ckSel.has(s.id)).reduce((a,s)=>a+s.q.length,0);
+  $('ckConta').textContent=n?`${n} tópico${n>1?'s':''} · ${itens} itens`:'Nenhum tópico marcado';
+  $('ckTodos').textContent=n===CK.length?'Desmarcar todos':'Marcar todos';
+}
+ckGrade.addEventListener('change',e=>{const v=e.target.value;e.target.checked?ckSel.add(v):ckSel.delete(v);contaCk();$('ckResult').hidden=true});
+$('ckTodos').onclick=()=>{const all=ckSel.size!==CK.length;ckGrade.querySelectorAll('input').forEach(i=>{i.checked=all;all?ckSel.add(i.value):ckSel.delete(i.value)});contaCk();$('ckResult').hidden=true};
+contaCk();
+$('abrirCheck').onclick=()=>abrePop('popCheck');
+ligaDrop('2',$('ckNota'));
+['cEmp','cInsp','cSetor','cData'].forEach(id=>$(id).addEventListener('input',()=>{if(!$('ckResult').hidden)previaCk()}));
+$('cData').value=new Date().toISOString().slice(0,10);
+const dataBR=v=>v?v.split('-').reverse().join('/'):'';
+const ckEscolhidos=()=>CK.filter(s=>ckSel.has(s.id));
+
+function previaCk(){
+  const secs=ckEscolhidos();
+  const cab=`<div class="ck-cab"><div class="f-logo">${logo?`<img src="${logo.url}" alt="">`:'<span>LOGO DA EMPRESA</span>'}</div><div><h5>CHECKLIST DE INSPEÇÃO DE EPI</h5><small>Equipamentos de Proteção Individual · NR-06</small></div></div>
+  <div class="ck-dados"><span class="l">Empresa: <u>${esc($('cEmp').value)}</u></span><span>Inspecionado por: <u>${esc($('cInsp').value)}</u></span><span>Data: <u>${esc(dataBR($('cData').value))}</u></span><span class="l">Setor: <u>${esc($('cSetor').value)}</u></span></div>`;
+  const notasH=NOTAS.map(n=>`<th><i style="background:${rgb(n.c)}"></i>${n.k}</th>`).join('');
+  const corpo=secs.map(s=>`<table class="ck-tab"><thead><tr><th class="ck-sec"><b>${esc(s.t)}</b>${s.sub?`<small>${esc(s.sub)}</small>`:''}</th>${notasH}</tr></thead><tbody>${s.q.map(q=>`<tr><td>${esc(q)}</td>${'<td class="cx"><span></span></td>'.repeat(6)}</tr>`).join('')}</tbody></table>`).join('');
+  $('ckPrevia').innerHTML=`<div class="folha a4 ck">${cab}${corpo}
+   <h6>FUNCIONÁRIOS ABORDADOS NA INSPEÇÃO</h6><div class="ck-func">${'<span></span>'.repeat(10)}</div>
+   <h6>OBSERVAÇÕES E AÇÕES</h6><div class="ck-obs"></div>
+   <div class="ck-leg">${NOTAS.slice(0,5).map(n=>`<span><i style="background:${rgb(n.c)}"></i><b>${n.k}</b> ${n.a}</span>`).join('')}</div>
+   <div class="f-ass"><span>Assinatura do responsável pela inspeção</span><span>Ciente do responsável pelo setor</span></div>
+   <div class="f-rod">${RODAPE}</div></div>`;
+}
+window.previaCk=previaCk;
+$('ckGerar').onclick=()=>{
+  if(!ckSel.size){$('ckNota').textContent='Marque pelo menos um tópico.';return}
+  $('ckNota').textContent='';previaCk();$('ckResult').hidden=false;
+  $('ckResult').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('ckPdf').onclick=async()=>{
+  const nota=$('ckNota2');nota.textContent='Gerando...';
+  await carrega('js/jspdf.umd.min.js');
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const W=210,M=16,L=W-2*M,QW=90,CW=(L-QW)/6,FIM=280,VERDE=[1,160,62],FUNDO=[1,200,75];
+  const emp=$('cEmp').value.trim(),insp=$('cInsp').value.trim(),setor=$('cSetor').value.trim(),data=dataBR($('cData').value);
+  let y;
+  const campo=(rot,val,x,w,yy)=>{doc.setFont('helvetica','bold');doc.setFontSize(8.6);doc.setTextColor(90);doc.text(rot,x,yy);const lx=x+doc.getTextWidth(rot)+1.5;doc.setFont('helvetica','normal');doc.setTextColor(30);if(val)doc.text(doc.splitTextToSize(val,x+w-lx-1)[0],lx+.5,yy-.5);doc.setDrawColor(190);doc.setLineWidth(.2);doc.line(lx,yy+1,x+w,yy+1)};
+  const cabecalho=()=>{
+    y=12;caixaLogo(doc,M,y,34,20);
+    doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(30);doc.text('CHECKLIST DE INSPEÇÃO DE EPI',M+40,y+7);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(120);doc.text('Equipamentos de Proteção Individual · NR-06',M+40,y+12);doc.setTextColor(30);
+    campo('Empresa:',emp,M+40,L-40,y+19);
+    y+=26;campo('Inspecionado por:',insp,M,82,y);campo('Data:',data,M+88,36,y);campo('Setor:',setor,M+130,L-130,y);
+    y+=4;doc.setDrawColor(...FUNDO);doc.setLineWidth(.7);doc.line(M,y,W-M,y);y+=5;
+  };
+  const rod=()=>{doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(165);doc.text(RODAPE,W/2,289,{align:'center'});doc.setTextColor(30)};
+  const novaPag=()=>{rod();doc.addPage();cabecalho()};
+  const cabSec=s=>{
+    const h=11;doc.setFillColor(236,250,241);doc.rect(M,y,L,h,'F');doc.setFillColor(...FUNDO);doc.rect(M,y,1.4,h,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...VERDE);doc.text(s.t.toUpperCase(),M+4,y+(s.sub?4.8:6.8));
+    if(s.sub){doc.setFont('helvetica','normal');doc.setFontSize(7.3);doc.setTextColor(110);doc.text(s.sub,M+4,y+8.6)}
+    NOTAS.forEach((n,i)=>{const cx=M+QW+CW*i+CW/2;doc.setFillColor(...n.c);doc.circle(cx,y+3.6,1.9,'F');doc.setFont('helvetica','bold');doc.setFontSize(6.4);doc.setTextColor(70);doc.text(n.k,cx,y+8.8,{align:'center'})});
+    doc.setTextColor(30);y+=h;
+  };
+  cabecalho();
+  ckEscolhidos().forEach(s=>{
+    doc.setFontSize(8.4);
+    const alt=q=>Math.max(7.5,doc.splitTextToSize(q,QW-6).length*3.5+3.4);
+    if(y+11+alt(s.q[0])+alt(s.q[1]||'')>FIM)novaPag();
+    cabSec(s);
+    s.q.forEach((q,iq)=>{
+      doc.setFont('helvetica','normal');doc.setFontSize(8.4);
+      const ls=doc.splitTextToSize(q,QW-6),h=Math.max(7.5,ls.length*3.5+3.4);
+      if(y+h>FIM){novaPag();cabSec(s)}
+      doc.setFont('helvetica','normal');doc.setFontSize(8.4);
+      if(iq%2)doc.setFillColor(250,250,249),doc.rect(M,y,L,h,'F');
+      doc.setTextColor(40);doc.text(ls,M+3,y+4.9,{lineHeightFactor:1.2});
+      NOTAS.forEach((n,i)=>{const cx=M+QW+CW*i+CW/2;doc.setDrawColor(...n.c);doc.setLineWidth(.35);doc.roundedRect(cx-2.2,y+h/2-2.2,4.4,4.4,.8,.8)});
+      doc.setDrawColor(228);doc.setLineWidth(.15);doc.line(M,y+h,W-M,y+h);y+=h;
+    });
+    y+=5;
+  });
+  /* funcionários, observações, legenda e assinaturas */
+  const blocoTit=t=>{doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...VERDE);doc.text(t,M,y);doc.setTextColor(30);y+=3};
+  if(y+52>FIM)novaPag();
+  blocoTit('FUNCIONÁRIOS ABORDADOS NA INSPEÇÃO');
+  doc.setDrawColor(190);doc.setLineWidth(.2);
+  for(let i=0;i<5;i++){y+=8;doc.line(M,y,M+L/2-4,y);doc.line(M+L/2+4,y,W-M,y)}
+  y+=9;if(y+32>FIM)novaPag();
+  blocoTit('OBSERVAÇÕES E AÇÕES');
+  doc.setDrawColor(210);doc.roundedRect(M,y,L,24,1.5,1.5);y+=31;
+  if(y+34>FIM)novaPag();
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('LEGENDA',M,y);y+=4.5;
+  NOTAS.slice(0,5).forEach((n,i)=>{const x=M+(i%3)*(L/3),yy=y+Math.floor(i/3)*5.5;doc.setFillColor(...n.c);doc.circle(x+1.6,yy-1,1.6,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text(n.k,x+5,yy);const kw=doc.getTextWidth(n.k);doc.setFont('helvetica','normal');doc.setTextColor(90);doc.text(' – '+n.a,x+5+kw+.8,yy);doc.setTextColor(30)});
+  y+=24;
+  doc.setDrawColor(110);doc.setLineWidth(.3);doc.line(M,y,M+78,y);doc.line(W-M-78,y,W-M,y);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.3);doc.text('Assinatura do responsável pela inspeção',M+39,y+4.5,{align:'center'});doc.text('Ciente do responsável pelo setor',W-M-39,y+4.5,{align:'center'});
+  rod();
+  /* numeração das páginas */
+  const tot=doc.getNumberOfPages();for(let i=1;i<=tot;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140);doc.text(`${i}/${tot}`,W-M,15,{align:'right'})}
+  try{doc.save('checklist-inspecao-epi.pdf');nota.textContent=`Pronto: ${tot} página${tot>1?'s':''} em A4.`}catch(e){nota.textContent='O navegador bloqueou o download.'}
+};
+}
+</script>
+</body>
+</html>

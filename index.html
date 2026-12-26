@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFT Equipamentos de Proteção</title>
+<meta name="claude:search" content="Página inicial do site da LIFT, loja de equipamentos de proteção individual em Palmas. Fundo de cimento queimado, frase de abertura com barra de pesquisa, avaliações do Google passando em faixa, como funciona o pedido pelo WhatsApp e um menu grande para as outras páginas. Visual minimalista em cinza e verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
+<link rel="stylesheet" href="lift.css">
+</head>
+<body class="home">
+
+<header id="topo">
+  <a class="logo" href="index.html" aria-label="LIFT, início"><img src="img/logo_cinza.png" alt="LIFT EPI"></a>
+  <nav class="links" aria-label="Menu principal">
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="fale-conosco.html">Fale Conosco</a>
+    <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+  </nav>
+  <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu-cel" id="menuCel" aria-hidden="true">
+  <a href="quem-somos.html">Quem somos</a>
+  <a href="produtos.html">Produtos</a>
+  <a href="downloads.html">Downloads</a>
+  <a href="fale-conosco.html">Fale Conosco</a>
+  <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+</div>
+
+<main>
+  <section class="hero" id="hero">
+    <!-- vídeo de fundo: ida e volta já montados no arquivo (20 s + 20 s ao contrário), em loop sem emenda -->
+    <video class="hero-video" id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp" aria-hidden="true"></video>
+    <div class="hero-in">
+      <h1 id="frase">A sua economia começa agora.</h1>
+      <div class="busca-slot" id="slot"><div class="busca" id="busca">
+        <label>
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+          <input id="q" type="search" placeholder="O que você procura hoje?" autocomplete="off" aria-label="Buscar produto">
+        </label>
+        <div class="res" id="res"></div>
+      </div></div>
+    </div>
+    <a class="desce" href="#avaliacoes" aria-label="Rolar para baixo"><span></span></a>
+  </section>
+
+  <section class="aval" id="avaliacoes">
+    <div class="wrap aval-topo revela">
+      <div>
+        <h2>Quem compra, recomenda.</h2>
+        <p>Avaliações reais de clientes no Google.</p>
+      </div>
+      <a class="nota" href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">
+        <b>5,0</b>
+        <span class="estrelas" aria-hidden="true">★★★★★</span>
+        <small>33 avaliações no Google</small>
+      </a>
+    </div>
+    <div class="faixa" id="faixa" aria-label="Avaliações de clientes"></div>
+  </section>
+
+  <section class="como" id="como">
+    <div class="wrap">
+      <h2 class="revela">Comprar com a LIFT é simples.</h2>
+      <div class="passos" id="passos">
+        <figure class="passo revela" tabindex="0">
+          <img src="img/passo_whatsapp.webp" alt="Trabalhador de obra com capacete verde pedindo EPIs pelo celular" loading="lazy">
+          <figcaption><h3>Chame no WhatsApp</h3><p>Do que você precisa hoje? Nos envie a sua lista de itens para cotação.</p></figcaption>
+        </figure>
+        <figure class="passo revela" tabindex="0">
+          <img src="img/passo_orcamento.webp" alt="Atendente preparando um orçamento no computador" loading="lazy">
+          <figcaption><h3>Receba o orçamento</h3><p>Resposta rápida, condições comerciais flexíveis e produtos com certificado de aprovação (C.A.)</p></figcaption>
+        </figure>
+        <figure class="passo revela" tabindex="0">
+          <img src="img/passo_entrega.webp" alt="Entregador da LIFT cumprimentando a cliente na obra" loading="lazy">
+          <figcaption><h3>Entrega em tempo recorde</h3><p>Entregamos na sua obra, empresa ou casa. Oferecemos frete grátis para Palmas.</p></figcaption>
+        </figure>
+      </div>
+      <div class="pontos" id="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="mapa" id="explore">
+    <div class="wrap">
+      <p class="sub revela">Explore a LIFT</p>
+      <nav class="grande" aria-label="Páginas do site">
+        <a class="revela" href="produtos.html"><span>Produtos</span><i>Tudo o que temos em estoque</i></a>
+        <a class="revela" href="downloads.html"><span>Downloads</span><i>Catálogo e documentos modelo</i></a>
+        <a class="revela" href="quem-somos.html"><span>Quem somos</span><i>A história da LIFT</i></a>
+        <a class="revela" href="fale-conosco.html"><span>Fale conosco</span><i>Endereço, formulário e contatos</i></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap rod">
+    <img src="img/logo_cinza.png" alt="LIFT EPI">
+    <p class="emp"><b>LIFT EQUIPAMENTOS DE PROTECAO LTDA</b><br>CNPJ 53.595.751/0001-64<br>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</p>
+    <p class="cont"><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a><br><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a><br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></p>
+  </div>
+</footer>
+
+<div class="veu" id="veu"></div>
+
+<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Fale com nosso time pelo WhatsApp">
+  <span class="bola"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bal" d="M32 6a26 26 0 0 0-22.4 39.3L6 58l13.2-3.5A26 26 0 1 0 32 6Z"/><path class="seta" d="M70.8 500.5 58.1 370.4 532.1 150.9 563 664 431.3 722 277.1 579.3Z" transform="translate(18.3 12.2) scale(.045)"/></svg></span>
+  <span class="txt">Fale com nosso time.</span>
+</a>
+
+<script src="js/produtos-dados.js"></script>
+<script src="lift.js"></script>
+<script>
+{
+const AVAL=[
+ ['Rayza B.','Atendimento super rápido, preços muito bons comparado a outros locais, e qualidade dos produtos! Fora que a entrega é super ágil! Recomendo muito.'],
+ ['Ariel C.','Aqui eu tenho certeza que encontro os preços tão bons quanto da internet, mas com entrega onde eu estiver e a pronta entrega.'],
+ ['Ridelson M.','A melhor loja de fornecimento de EPIs de Palmas. Preços competitivos e pontualidade na entrega.'],
+ ['Ilou D.','Loja excelente, sempre compro para o meu uso e indico para meus clientes PJ.'],
+ ['Kedma N.','Excelente empresa! Atendimento de qualidade, profissional atencioso e comprometido, além de produtos de excelente qualidade.'],
+ ['André G.','Minha empresa toda agora está segura, salvou a gente na última licitação!'],
+ ['Leonardo C.','Atendimento de excelência, com o melhor preço do mercado.'],
+ ['Pousada São Félix Jalapão','Compramos aventais de alta qualidade com eles. Muito bom.'],
+ ['Sillas R.','Empresa referência, agilidade e preço com qualidade.'],
+ ['Luan L.','Indico! Excelente atendimento e produtos de qualidade. Podem comprar sem medo.']
+];
+const card=([n,t])=>`<figure><span class="estrelas" aria-label="5 estrelas">★★★★★</span><blockquote>${LIFT.esc(t)}</blockquote><figcaption>${LIFT.esc(n)} <small>· Google</small></figcaption></figure>`;
+const faixa=document.getElementById('faixa');
+faixa.innerHTML=`<div class="trilho">${AVAL.map(card).join('')}${AVAL.map(card).join('')}</div>`;
+faixa.querySelectorAll('.trilho figure').forEach((f,i)=>{if(i>=AVAL.length)f.setAttribute('aria-hidden','true')});
+
+/* frase: entra palavra por palavra */
+const fr=document.getElementById('frase');
+fr.innerHTML=fr.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${200+i*110}ms">${LIFT.esc(w)}</span>`).join(' ');
+
+/* vídeo do fundo: versão leve no celular; pausa fora da tela para poupar bateria */
+const vid=document.getElementById('heroVid');
+if(vid){vid.src=matchMedia('(max-width:760px)').matches?'video/hero-cel.mp4':'video/hero.mp4';
+  vid.muted=true;const tenta=()=>vid.play().catch(()=>{});tenta();
+  new IntersectionObserver(e=>{e[0].isIntersecting?tenta():vid.pause()}).observe(vid);
+  document.addEventListener('visibilitychange',()=>{document.hidden?vid.pause():tenta()});}
+
+/* parallax suave do fundo */
+const hero=document.getElementById('hero');
+if(!LIFT.reduz)addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2){hero.style.setProperty('--py',y*.35+'px');hero.style.setProperty('--fade',Math.min(1,y/(innerHeight*.7)))}},{passive:true});
+
+/* busca: ao tocar, a barra cresce e o resto da tela fica embaçado; clicar fora fecha */
+const q=document.getElementById('q'),veu=document.getElementById('veu');
+const busca=document.getElementById('busca'),slotB=document.getElementById('slot');
+/* a barra vai para o corpo da página enquanto está aberta, para ficar acima do embaçado */
+const DUR=LIFT.reduz?0:650,EASE='cubic-bezier(.2,.8,.2,1)';
+let anim=null;
+const origem=()=>{const r=slotB.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight)return r;
+  const l=document.getElementById('lupaBtn').getBoundingClientRect();return {left:l.left,top:l.top,width:l.width,height:l.height}};
+const quadro=r=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',transform:'none'});
+const abre=()=>{if(document.body.classList.contains('buscando'))return;
+  const a=origem();
+  document.body.appendChild(busca);document.body.classList.add('buscando');q.focus({preventScroll:true});
+  const b=busca.getBoundingClientRect();
+  if(anim)anim.cancel();
+  if(DUR)anim=busca.animate([{...quadro(a),opacity:.85},{...quadro(b),opacity:1}],{duration:DUR,easing:EASE});
+};
+const fecha=()=>{if(!document.body.classList.contains('buscando')||busca.dataset.fechando)return;
+  document.getElementById('res').classList.remove('on');q.blur();
+  const b=busca.getBoundingClientRect(),a=origem();
+  busca.dataset.fechando='1';document.body.classList.add('fechando');
+  const fim=()=>{document.body.classList.remove('buscando','fechando');slotB.appendChild(busca);delete busca.dataset.fechando;if(anim)anim.cancel();anim=null};
+  if(anim)anim.cancel();
+  if(!DUR){fim();return}
+  anim=busca.animate([{...quadro(b)},{...quadro(a)}],{duration:DUR*.85,easing:EASE,fill:'forwards'});
+  anim.onfinish=()=>{fim()};
+};
+q.addEventListener('focus',abre);
+document.getElementById('lupaBtn').onclick=abre;
+veu.addEventListener('click',fecha);
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+LIFT.busca(q,document.getElementById('res'));
+
+/* celular: frase numa linha só, do tamanho da tela; busca com 2/3 da frase */
+const slot=document.getElementById('slot');
+function ajustaFrase(){
+  if(innerWidth<=860){
+    fr.style.whiteSpace='nowrap';fr.style.fontSize='100px';
+    const w=fr.scrollWidth,disp=fr.parentElement.clientWidth-40;
+    const fs=Math.min(100*disp/w,60);fr.style.fontSize=fs+'px';
+    const fw=w*fs/100,inp=document.getElementById('q'),cv=document.createElement('canvas').getContext('2d');
+    cv.font='400 13.5px "Open Sans",sans-serif';
+    const precisa=Math.ceil(cv.measureText(inp.placeholder).width)+17+8+24+14; /* texto + lupa + espaço + bordas + folga */
+    slot.style.width=Math.round(Math.min(Math.max(fw*2/3,precisa),fw*.88))+'px';
+  }else{fr.style.whiteSpace='';fr.style.fontSize='';slot.style.width=''}
+}
+document.fonts.ready.then(ajustaFrase);addEventListener('resize',ajustaFrase);ajustaFrase();
+
+/* passos: no celular é carrossel; a tarja sobe no cartão que está no centro */
+const passos=document.getElementById('passos'),pts=[...document.querySelectorAll('#pontos i')],cards=[...passos.children];
+const cel=matchMedia('(max-width:860px)'),semHover=matchMedia('(hover:none)');
+let pio;
+function obsPassos(){
+  pio&&pio.disconnect();cards.forEach(c=>c.classList.remove('ativo'));
+  if(!cel.matches&&!semHover.matches)return; /* computador com mouse: só o hover */
+  pio=new IntersectionObserver(es=>es.forEach(e=>{
+    e.target.classList.toggle('ativo',e.isIntersecting);
+    if(cel.matches&&e.isIntersecting){const i=cards.indexOf(e.target);pts.forEach((p,j)=>p.classList.toggle('on',j===i))}
+  }),{root:cel.matches?passos:null,threshold:cel.matches?.75:.7});
+  cards.forEach(c=>pio.observe(c));
+}
+obsPassos();cel.addEventListener('change',obsPassos);
+}
+</script>
+</body>
+</html>

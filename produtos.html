@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produtos | LIFT</title>
+<meta name="claude:search" content="Catálogo de EPIs da LIFT em Palmas com os itens em estoque: capacetes, óculos, luvas, botas, cintos de altura e sinalização, com C.A., cores e tamanhos. Orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
+<link rel="stylesheet" href="lift.css">
+</head>
+<body>
+
+<header id="topo">
+  <a class="logo" href="index.html" aria-label="LIFT, início"><img src="img/logo_cinza.png" alt="LIFT EPI"></a>
+  <nav class="links" aria-label="Menu principal">
+    <a href="quem-somos.html">Quem somos</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="fale-conosco.html">Fale Conosco</a>
+    <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+  </nav>
+  <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+  <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu-cel" id="menuCel" aria-hidden="true">
+  <a href="quem-somos.html">Quem somos</a>
+  <a href="produtos.html">Produtos</a>
+  <a href="downloads.html">Downloads</a>
+  <a href="fale-conosco.html">Fale Conosco</a>
+  <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+</div>
+
+<main>
+<section class="pag prod-pag"><div class="wrap">
+<h1 class="revela">Produtos</h1>
+<p class="lead revela">Tudo o que está disponível hoje no nosso estoque. Escolha os itens e peça o orçamento pelo WhatsApp.</p>
+
+<div class="pf revela">
+  <label class="pf-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+    <input id="pfQ" type="search" placeholder="Buscar por nome, marca ou C.A." autocomplete="off" aria-label="Buscar produto"></label>
+  <div class="pf-tipos" id="pfTipos">
+    <button data-t="profissao" aria-expanded="false">Filtrar por profissão</button>
+    <button data-t="empresa" aria-expanded="false">Qual EPI serve para a minha empresa?</button>
+    <button data-t="area" aria-expanded="false">Qual área você quer proteger?</button>
+  </div>
+  <div class="pf-ops" id="pfOps" hidden></div>
+</div>
+<p class="pf-n" id="pfN" aria-live="polite"></p>
+<div class="prd-g" id="pg"></div>
+<div id="pgPar" hidden><div class="prd-sec"><h2>Também podem servir</h2><p>Itens parecidos com o que você buscou.</p></div><div class="prd-g" id="pg2"></div></div>
+<div class="prd-vazio" id="pgVazio" hidden><p>Não encontramos esse item no estoque de hoje.</p><a class="btn-zap" id="pgVazioZap" target="_blank" rel="noopener">Pergunte ao nosso time</a></div>
+</div></section>
+</main>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-fundo" data-fecha></div>
+  <div class="pm-caixa" role="dialog" aria-modal="true" aria-labelledby="pmNome">
+    <button class="pm-x" data-fecha aria-label="Fechar">×</button>
+    <div class="pm-img"><img id="pmImg" alt=""></div>
+    <div class="pm-info">
+      <span class="pm-cat" id="pmCat"></span>
+      <h2 id="pmNome"></h2>
+      <p class="pm-ca" id="pmCa"></p>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-gr" id="pmOpsG"><b id="pmOpsT">Cor</b><div class="pm-ops" id="pmOps"></div></div>
+      <div class="pm-gr" id="pmTamG"><b>Tamanhos disponíveis</b><div class="pm-tams" id="pmTams"></div></div>
+      <div class="pm-acao">
+        <a class="btn-zap" id="pmZap" target="_blank" rel="noopener">Pedir orçamento</a>
+        <button class="btn-lista" id="pmAdd">+ Adicionar à lista</button>
+      </div>
+      <p class="pm-nota">Sem preço no site: o time responde com o melhor valor e o prazo de entrega.</p>
+    </div>
+  </div>
+</div>
+
+<div class="lista" id="lista" hidden>
+  <button class="lista-bt" id="listaBt" aria-expanded="false"><span>Lista de orçamento</span><b id="listaN">0</b></button>
+  <div class="lista-painel" id="listaP">
+    <ul id="listaUl"></ul>
+    <a class="btn-zap" id="listaZap" target="_blank" rel="noopener">Enviar lista pelo WhatsApp</a>
+    <button class="lista-limpa" id="listaLimpa">Limpar lista</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap rod">
+    <img src="img/logo_cinza.png" alt="LIFT EPI">
+    <p class="emp"><b>LIFT EQUIPAMENTOS DE PROTECAO LTDA</b><br>CNPJ 53.595.751/0001-64<br>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</p>
+    <p class="cont"><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a><br><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a><br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></p>
+  </div>
+</footer>
+
+<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Fale com nosso time pelo WhatsApp">
+  <span class="bola"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="bal" d="M32 6a26 26 0 0 0-22.4 39.3L6 58l13.2-3.5A26 26 0 1 0 32 6Z"/><path class="seta" d="M70.8 500.5 58.1 370.4 532.1 150.9 563 664 431.3 722 277.1 579.3Z" transform="translate(18.3 12.2) scale(.045)"/></svg></span>
+  <span class="txt">Fale com nosso time.</span>
+</a>
+
+<script src="js/produtos-dados.js"></script>
+<script src="lift.js"></script>
+<script src="js/filtros.js"></script>
+<script src="js/produtos.js"></script>
+</body>
+</html>
