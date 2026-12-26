@@ -999,3 +999,12 @@ html.escuro .pop-time.on{background:rgba(18,19,20,.6)}
 html.escuro .pq-caixa{background:#1d1e21}
 html.escuro .pq-caixa input,html.escuro .pq-caixa select{background:#17181a;color:#fff}
 html.escuro .pq-item{background:#26272a}
+/* === ajustes do hero no escuro (26/12, Ian): frases brancas e degradê até o preto embaixo === */
+@media(prefers-color-scheme:dark){
+.hero h1,.hero h1 span{color:#fff!important}
+.busca input::placeholder,.busca .ph{color:#fff!important}
+.hero::after{background:linear-gradient(#161719 0%,rgba(22,23,25,.92) 12%,rgba(22,23,25,.35) 32%,rgba(22,23,25,0) 48%,rgba(22,23,25,0) 62%,rgba(23,24,26,.65) 80%,#17181a 100%)!important}
+}
+html.escuro .hero h1,html.escuro .hero h1 span{color:#fff!important}
+html.escuro .busca input::placeholder,html.escuro .busca .ph{color:#fff!important}
+html.escuro .hero::after{background:linear-gradient(#161719 0%,rgba(22,23,25,.92) 12%,rgba(22,23,25,.35) 32%,rgba(22,23,25,0) 48%,rgba(22,23,25,0) 62%,rgba(23,24,26,.65) 80%,#17181a 100%)!important}
