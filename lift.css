@@ -1008,3 +1008,8 @@ html.escuro .pq-item{background:#26272a}
 html.escuro .hero h1,html.escuro .hero h1 span{color:#fff!important}
 html.escuro .busca input::placeholder,html.escuro .busca .ph{color:#fff!important}
 html.escuro .hero::after{background:linear-gradient(#161719 0%,rgba(22,23,25,.92) 12%,rgba(22,23,25,.35) 32%,rgba(22,23,25,0) 48%,rgba(22,23,25,0) 62%,rgba(23,24,26,.65) 80%,#17181a 100%)!important}
+/* foto do produto no celular: cabe inteira pela altura (26/12, Ian) */
+@media(max-width:700px){
+  .pm-img{position:relative;height:min(38vh,320px);padding:0}
+  .pm-img img{position:absolute;top:5%;left:5%;width:90%;height:90%;max-width:none;max-height:none;object-fit:contain}
+}
