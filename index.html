@@ -49,7 +49,7 @@
       </div></div>
     </div>
     <a class="desce" href="#avaliacoes" aria-label="Rolar para baixo"><span></span></a>
-    <div class="gesto" id="gesto" aria-hidden="true"><svg viewBox="0 0 48 64"><path class="g-seta" d="M24 4v14M18 10l6-6 6 6"/><path class="g-mao" d="M19 52V27a3 3 0 0 1 6 0v12m0-4a3 3 0 0 1 6 0v5m0-3a3 3 0 0 1 6 0v4m0-1a3 3 0 0 1 6 0v8c0 8-5 13-12 13h-3c-4 0-7-2-9-5l-7-10a3 3 0 0 1 5-4l2 3"/></svg></div>
+    <div class="gesto" id="gesto" aria-hidden="true"><svg viewBox="0 0 48 44"><g class="g-seta"><path d="M8 22 24 12l16 10"/><path d="M8 34 24 24l16 10"/></g></svg></div>
   </section>
 
   <section class="aval" id="avaliacoes">
@@ -199,7 +199,7 @@ veu.addEventListener('click',fecha);
 addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 LIFT.busca(q,document.getElementById('res'));
 
-/* celular: no lugar do mouse, um dedo arrastando para cima aparece após 1,5 s com a tela parada no início */
+/* celular: no lugar do mouse, um dedo arrastando para cima aparece após 2,5 s com a tela parada no início */
 {
 const celH=matchMedia('(max-width:860px)'),g=document.getElementById('gesto');
 let ultimo=Date.now();
@@ -207,9 +207,9 @@ const mexeu=()=>{ultimo=Date.now();g.classList.remove('on')};
 ['touchstart','scroll','wheel','keydown'].forEach(t=>addEventListener(t,mexeu,{passive:true}));
 setInterval(()=>{
   if(!celH.matches||document.body.classList.contains('buscando')||document.body.classList.contains('menu'))return g.classList.remove('on');
-  if(scrollY<innerHeight*.3&&Date.now()-ultimo>1500&&!g.classList.contains('on')){
+  if(scrollY<innerHeight*.3&&Date.now()-ultimo>2500&&!g.classList.contains('on')){
     g.classList.add('on');
-    if(!window.LIFT_ZAP_MINI){window.LIFT_ZAP_MINI=true;dispatchEvent(new Event('scroll'));ultimo=Date.now()-1600}
+    if(!window.LIFT_ZAP_MINI){window.LIFT_ZAP_MINI=true;dispatchEvent(new Event('scroll'));ultimo=Date.now()-2600}
   }
 },250);
 }

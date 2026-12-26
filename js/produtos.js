@@ -85,7 +85,6 @@ function pinta(){
   if(!o.tam.includes(tm))tm=o.tam.length===1?o.tam[0]:'';
   $('pmTamG').hidden=!o.tam.length;
   $('pmTams').innerHTML=o.tam.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===tm}">${esc(t)}</button>`).join('');
-  $('pmZap').href=zapUrl('Olá! Vim pelo site e gostaria de um orçamento:\n• '+linha({n:at.nome,ca:at.ca,op:o.op,t:tm})+'\n\nQuantidade: ');
   $('pmAdd').classList.remove('ok');$('pmAdd').textContent='+ Adicionar à lista';
 }
 $('pmOps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){op=+b.dataset.i;pinta()}});
@@ -104,7 +103,6 @@ function linha(x){return x.n+(x.op?' – '+x.op:'')+(x.t?' – tam. '+x.t:'')+(x
 function lista(){
   $('lista').hidden=!L.length;$('listaN').textContent=L.reduce((s,x)=>s+(+x.q||1),0);
   $('listaUl').innerHTML=L.map((x,i)=>`<li><span>${esc(x.n)}<small>${esc([x.op,x.t&&'tam. '+x.t].filter(Boolean).join(' · ')||' ')}</small></span><input type="number" min="1" value="${x.q||1}" data-i="${i}" aria-label="Quantidade"><button data-r="${i}" aria-label="Remover">×</button></li>`).join('');
-  $('listaZap').href=zapUrl('Olá! Vim pelo site e gostaria de um orçamento destes itens:\n'+L.map(x=>`• ${x.q||1}x ${linha(x)}`).join('\n'));
   if(!L.length)$('lista').classList.remove('on');
 }
 $('pmAdd').addEventListener('click',()=>{
@@ -118,7 +116,7 @@ $('pmAdd').addEventListener('click',()=>{
   $('pmTamG').querySelector('b').textContent='Tamanhos disponíveis';
 });
 $('listaBt').addEventListener('click',()=>{const on=$('lista').classList.toggle('on');$('listaBt').setAttribute('aria-expanded',on)});
-$('listaUl').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){L[i].q=Math.max(1,+e.target.value||1);salva();$('listaN').textContent=L.reduce((s,x)=>s+(+x.q||1),0);$('listaZap').href=zapUrl('Olá! Vim pelo site e gostaria de um orçamento destes itens:\n'+L.map(x=>`• ${x.q||1}x ${linha(x)}`).join('\n'))}});
+$('listaUl').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){L[i].q=Math.max(1,+e.target.value||1);salva();$('listaN').textContent=L.reduce((s,x)=>s+(+x.q||1),0)}});
 $('listaUl').addEventListener('click',e=>{const r=e.target.dataset.r;if(r!=null){L.splice(+r,1);salva();lista()}});
 $('listaLimpa').addEventListener('click',()=>{L=[];salva();lista()});
 document.addEventListener('click',e=>{if(!e.target.closest('#lista'))$('lista').classList.remove('on')});
@@ -128,4 +126,43 @@ if(q0){q=q0.trim();$('pfQ').value=q;}
 if(new URLSearchParams(location.search).has('busca'))setTimeout(()=>$('pfQ').focus(),400);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="produtos.html?q="]');if(!a)return;e.preventDefault();const v=new URL(a.href).searchParams.get('q')||'';q=v;$('pfQ').value=v;fil=null;aberto=null;tipos();desenha();history.replaceState(null,'','?q='+encodeURIComponent(v));document.querySelectorAll('.res').forEach(r=>r.classList.remove('on'));$('pfN').scrollIntoView({behavior:'smooth',block:'center'})},true);
 desenha();lista();doHash();
+
+/* pedido de cotação: janela com nome (opcional) e quantidade (obrigatória); abre o WhatsApp com os itens e o link do PDF */
+{
+const COT=window.LIFT_COT,pq=$('pq');let itensPq=null,unico=false;
+$('pqUn').innerHTML=COT.UNIDADES.map(u=>`<option>${u}</option>`).join('');
+try{$('pqNome').value=localStorage.getItem('liftNome')||''}catch(_){}
+function abrePq(itens,umSo){
+  itensPq=itens;unico=umSo;
+  $('pqQtdG').hidden=!umSo;$('pqErro').hidden=true;$('pqQtd').classList.remove('erro');
+  $('pqItem').textContent=umSo?itens[0].n:itens.length+(itens.length===1?' item':' itens')+' da sua lista';
+  if(umSo){$('pqQtd').value='';$('pqUn').value=COT.unidade(itens[0].nome)}
+  pq.classList.add('on');pq.setAttribute('aria-hidden','false');
+  setTimeout(()=>(umSo?$('pqQtd'):$('pqNome')).focus({preventScroll:true}),80);
+}
+function fechaPq(){pq.classList.remove('on');pq.setAttribute('aria-hidden','true')}
+pq.addEventListener('click',e=>{if(e.target.closest('[data-pqfecha]'))fechaPq()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pq.classList.contains('on')){e.stopImmediatePropagation();fechaPq()}},true);
+$('pmZap').addEventListener('click',()=>{
+  const o=at.ops[op];
+  if(o.tam.length>1&&!tm){$('pmTams').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});$('pmTamG').querySelector('b').textContent='Escolha o tamanho';return}
+  abrePq([{n:linha({n:at.nome,ca:at.ca,op:o.op,t:tm}),nome:at.nome}],true);
+});
+$('listaZap').addEventListener('click',()=>{if(L.length)abrePq(L.map(x=>({n:linha(x),nome:x.n,q:+x.q||1})),false)});
+$('pqForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('pqNome').value.trim();
+  let itens;
+  if(unico){
+    const q=parseInt($('pqQtd').value,10);
+    if(!(q>0)){$('pqErro').hidden=false;$('pqQtd').classList.add('erro');$('pqQtd').focus();return}
+    itens=[[itensPq[0].n,q,$('pqUn').value]];
+  }else itens=itensPq.map(x=>[x.n,x.q,COT.unidade(x.nome)]);
+  try{localStorage.setItem('liftNome',nome)}catch(_){}
+  const d={c:nome,i:itens};
+  window.open(zapUrl(COT.mensagem(d)),'_blank','noopener');
+  fechaPq();
+});
+$('pqQtd').addEventListener('input',()=>{$('pqErro').hidden=true;$('pqQtd').classList.remove('erro')});
+}
 })();

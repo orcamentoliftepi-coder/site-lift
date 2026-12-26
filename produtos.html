@@ -68,7 +68,7 @@
       <div class="pm-gr" id="pmOpsG"><b id="pmOpsT">Cor</b><div class="pm-ops" id="pmOps"></div></div>
       <div class="pm-gr" id="pmTamG"><b>Tamanhos disponíveis</b><div class="pm-tams" id="pmTams"></div></div>
       <div class="pm-acao">
-        <a class="btn-zap" id="pmZap" target="_blank" rel="noopener">Pedir orçamento</a>
+        <button class="btn-zap" id="pmZap">Pedir orçamento</button>
         <button class="btn-lista" id="pmAdd">+ Adicionar à lista</button>
       </div>
       <p class="pm-nota">Sem preço no site: o time responde com o melhor valor e o prazo de entrega.</p>
@@ -76,11 +76,27 @@
   </div>
 </div>
 
+<div class="pq" id="pq" aria-hidden="true">
+  <div class="pq-fundo" data-pqfecha></div>
+  <form class="pq-caixa" id="pqForm" role="dialog" aria-modal="true" aria-labelledby="pqT" novalidate>
+    <button type="button" class="pm-x" data-pqfecha aria-label="Fechar">×</button>
+    <h2 id="pqT">Pedido de cotação</h2>
+    <p class="pq-aviso">Vamos redirecioná-lo para o WhatsApp, para continuar seu atendimento, favor nos informar os seguintes dados:</p>
+    <p class="pq-item" id="pqItem"></p>
+    <label>Nome <small>(opcional)</small><input id="pqNome" autocomplete="name" placeholder="Seu nome ou da empresa"></label>
+    <div class="pq-qtd" id="pqQtdG"><label>Quantidade <small>(obrigatório)</small><input id="pqQtd" type="number" min="1" inputmode="numeric" placeholder="Ex.: 10"></label>
+      <label>Unidade<select id="pqUn"></select></label></div>
+    <p class="pq-erro" id="pqErro" hidden>Informe a quantidade.</p>
+    <button type="submit" class="btn-zap">Continuar no WhatsApp</button>
+    <p class="pm-nota">A mensagem vai com os itens e um link para o pedido de cotação em PDF.</p>
+  </form>
+</div>
+
 <div class="lista" id="lista" hidden>
   <button class="lista-bt" id="listaBt" aria-expanded="false"><span>Lista de orçamento</span><b id="listaN">0</b></button>
   <div class="lista-painel" id="listaP">
     <ul id="listaUl"></ul>
-    <a class="btn-zap" id="listaZap" target="_blank" rel="noopener">Enviar lista pelo WhatsApp</a>
+    <button class="btn-zap" id="listaZap">Enviar lista pelo WhatsApp</button>
     <button class="lista-limpa" id="listaLimpa">Limpar lista</button>
   </div>
 </div>
@@ -101,6 +117,7 @@
 <script src="js/produtos-dados.js"></script>
 <script src="lift.js"></script>
 <script src="js/filtros.js"></script>
+<script src="js/cotacao.js"></script>
 <script src="js/produtos.js"></script>
 </body>
 </html>
