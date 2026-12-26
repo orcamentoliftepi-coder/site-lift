@@ -80,8 +80,16 @@ function abre(id,semHist){
 function pinta(){
   const o=at.ops[op];
   [...$('pmOps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===op));
-  const im=$('pmImg');im.style.opacity=0;
-  setTimeout(()=>{im.src=o.img||SEM;im.alt=at.nome+(o.op?' – '+o.op:'');im.style.opacity=1},120);
+  /* troca de foto suave (some no branco e volta), só quando a foto muda de fato */
+  const im=$('pmImg'),nova=o.img||SEM,alt=at.nome+(o.op?' – '+o.op:'');
+  if(im.dataset.src!==nova){
+    const primeira=!im.dataset.src||!$('pm').classList.contains('on');
+    im.dataset.src=nova;clearTimeout(im._t);
+    if(primeira){im.style.transition='none';im.style.opacity=0;im.src=nova;im.alt=alt;im.onload=()=>{im.style.transition='opacity .45s ease';im.style.opacity=1};if(im.complete)im.onload()}
+    else{im.style.transition='opacity .38s ease';im.style.opacity=0;
+      const pre=new Image();pre.src=nova;
+      im._t=setTimeout(()=>{const vai=()=>{if(im.dataset.src!==nova)return;im.src=nova;im.alt=alt;requestAnimationFrame(()=>{im.style.transition='opacity .5s ease';im.style.opacity=1})};pre.complete?vai():(pre.onload=pre.onerror=vai)},380)}
+  }else im.alt=alt;
   if(!o.tam.includes(tm))tm=o.tam.length===1?o.tam[0]:'';
   $('pmTamG').hidden=!o.tam.length;
   $('pmTams').innerHTML=o.tam.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===tm}">${esc(t)}</button>`).join('');
