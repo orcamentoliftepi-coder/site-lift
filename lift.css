@@ -1032,3 +1032,22 @@ html.escuro .tj-t{color:#c3c7cc}html.escuro .tj-f{color:#a9aeb4}html.escuro .tj-
 @media(prefers-color-scheme:dark){.tj-t{color:#c3c7cc}.tj-f{color:#a9aeb4}.tj-b{color:#c3c7cc;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}}
 /* mensagens de tema na home somem sozinhas depois de ~9 s (regra do Ian para todos os temas) */
 @keyframes temaSai{from{opacity:1;transform:translateY(-50%)}to{opacity:0;transform:translateY(-62%);visibility:hidden}}
+/* === faixa de campanhas no topo (js/faixa.js) === */
+header.com-faixa .logo{margin-right:0}
+.faixa{flex:1;min-width:0;overflow:hidden;align-self:center;margin:0 clamp(6px,2.2vw,36px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.faixa-trilho{display:flex;width:max-content;animation:faixaAnda 60s linear infinite;will-change:transform}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa-volta{display:flex}
+.faixa-frase{white-space:nowrap;padding-right:clamp(40px,4vw,70px);font-size:clamp(12.5px,.95vw,14.5px);color:#9aa0a6;letter-spacing:.01em}
+html.escuro .faixa-frase{color:#9ba1a8}
+@media(prefers-color-scheme:dark){.faixa-frase{color:#9ba1a8}}
+@keyframes faixaAnda{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.faixa-trilho{animation-duration:240s!important}}
+/* celular: a faixa desce para uma linha própria, abaixo da logo e do menu, acima da linha do topo */
+@media(max-width:760px){
+  header.com-faixa{height:calc(var(--head) + 22px);padding-bottom:22px}
+  header.com-faixa.rolou{height:94px}
+  header.com-faixa .logo{margin-right:auto}
+  header.com-faixa .faixa{position:absolute;left:0;right:0;bottom:5px;margin:0;line-height:18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .faixa-frase{font-size:12.5px}
+}

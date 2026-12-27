@@ -31,7 +31,7 @@ if(sand){
 
   /* linhas do menu desenhadas em canvas (cinza no claro, branco no escuro) */
   const linhas=sand.querySelectorAll('canvas'),mq=matchMedia('(prefers-color-scheme: dark)');
-  const pinta=()=>{const esc=document.documentElement.classList.contains('escuro')||mq.matches;
+  const pinta=()=>{const h=document.documentElement,esc=h.classList.contains('escuro')||(mq.matches&&!h.classList.contains('claro'));
     const cor=esc?'#fff':getComputedStyle(sand).color;
     linhas.forEach(cv=>{const x=cv.getContext('2d');x.clearRect(0,0,52,6);x.fillStyle=cor;x.beginPath();x.roundRect?x.roundRect(0,0,52,6,3):x.rect(0,0,52,6);x.fill()})};
   pinta();mq.addEventListener&&mq.addEventListener('change',pinta);
