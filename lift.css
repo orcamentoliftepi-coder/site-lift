@@ -1071,8 +1071,9 @@ html.escuro .ca-busca svg{stroke:#e6e7e8}
 @media(prefers-color-scheme:dark){.ca-busca input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#e6e7e8}.ca-busca svg{stroke:#e6e7e8}}
 /* === barra superior 40% menor no computador (27/12, Ian) === */
 @media(min-width:861px){
-  :root{--head:58px}
-  header.rolou{--head:52px;height:52px}
+  :root{--head:72px}
+  header{padding-top:14px}
+  header.rolou{--head:56px;height:56px;padding-top:0}
   .logo img{height:clamp(32px,3.2vw,50px)}
   header.rolou .logo img{height:32px}
   .links{align-items:center}
