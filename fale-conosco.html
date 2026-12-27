@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<script src="js/temas.js?v=20261227a"></script><script src="js/faixa.js?v=20261227a" defer></script><link rel="stylesheet" href="lift.css?v=20261227a">
+<script src="js/temas.js?v=20261227b"></script><script src="js/faixa.js?v=20261227b" defer></script><link rel="stylesheet" href="lift.css?v=20261227b">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
     <a href="produtos.html">Produtos</a>
     <a href="downloads.html">Downloads</a>
     <a href="fale-conosco.html">Fale Conosco</a>
-    <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+    <form class="ca-busca ca-topo" action="https://consultaca.com/" target="_blank" novalidate><input type="text" inputmode="numeric" autocomplete="off" placeholder="Pesquise o C.A." aria-label="Pesquisar C.A. (só números)" maxlength="7"><button type="submit" aria-label="Consultar C.A."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button><span class="ca-aviso" role="status" aria-live="polite"></span></form>
   </nav>
   <button class="lupa-btn" id="lupaBtn" aria-label="Buscar produto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
   <button class="sand" id="sand" aria-label="Abrir menu" aria-expanded="false"><canvas width="52" height="6"></canvas><canvas width="52" height="6"></canvas><canvas width="52" height="6"></canvas></button>
@@ -33,7 +33,7 @@
   <a href="produtos.html">Produtos</a>
   <a href="downloads.html">Downloads</a>
   <a href="fale-conosco.html">Fale Conosco</a>
-  <a href="https://consultaca.com" target="_blank" rel="noopener">Consulta do C.A.</a>
+  <form class="ca-busca ca-menu" action="https://consultaca.com/" target="_blank" novalidate><input type="text" inputmode="numeric" autocomplete="off" placeholder="Pesquise o C.A." aria-label="Pesquisar C.A. (só números)" maxlength="7"><button type="submit" aria-label="Consultar C.A."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button><span class="ca-aviso" role="status" aria-live="polite"></span></form>
 </div>
 
 <main>
@@ -80,7 +80,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261227a"></script>
+<script src="lift.js?v=20261227b"></script>
 <script>
 {
 const EMAIL='orcamento.liftepi@gmail.com'; /* e-mail da LIFT que recebe os contatos (Ian, 26/12) */

@@ -1034,9 +1034,9 @@ html.escuro .tj-t{color:#c3c7cc}html.escuro .tj-f{color:#a9aeb4}html.escuro .tj-
 @keyframes temaSai{from{opacity:1;transform:translateY(-50%)}to{opacity:0;transform:translateY(-62%);visibility:hidden}}
 /* === faixa de campanhas no topo (js/faixa.js) === */
 header.com-faixa .logo{margin-right:0}
-.faixa{flex:1;min-width:0;overflow:hidden;align-self:center;margin:0 clamp(6px,2.2vw,36px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.fcamp{flex:1;min-width:0;overflow:hidden;align-self:center;margin:0 clamp(6px,2.2vw,36px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
 .faixa-trilho{display:flex;width:max-content;animation:faixaAnda 60s linear infinite;will-change:transform}
-.faixa:hover .faixa-trilho{animation-play-state:paused}
+.fcamp:hover .faixa-trilho{animation-play-state:paused}
 .faixa-volta{display:flex}
 .faixa-frase{white-space:nowrap;padding-right:clamp(40px,4vw,70px);font-size:clamp(12.5px,.95vw,14.5px);color:#9aa0a6;letter-spacing:.01em}
 html.escuro .faixa-frase{color:#9ba1a8}
@@ -1048,6 +1048,37 @@ html.escuro .faixa-frase{color:#9ba1a8}
   header.com-faixa{height:calc(var(--head) + 22px);padding-bottom:22px}
   header.com-faixa.rolou{height:94px}
   header.com-faixa .logo{margin-right:auto}
-  header.com-faixa .faixa{position:absolute;left:0;right:0;bottom:5px;margin:0;line-height:18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  header.com-faixa .fcamp{position:absolute;left:0;right:0;bottom:5px;margin:0;line-height:18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
   .faixa-frase{font-size:12.5px}
 }
+/* === busca de C.A. (abre consultaca.com/<número>) === */
+.ca-busca{position:relative;display:flex;align-items:center;margin:0}
+.ca-busca input{width:clamp(150px,11vw,190px);height:34px;padding:0 34px 0 14px;border:1px solid var(--linha);border-radius:99px;background:rgba(255,255,255,.6);font:inherit;font-size:14px;color:var(--cinza);outline:0;transition:border-color .25s,box-shadow .25s}
+.ca-busca input::placeholder{color:var(--cinza-cl)}
+.ca-busca input:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(1,200,75,.12)}
+.ca-busca button{position:absolute;right:4px;width:28px;height:28px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.ca-busca svg{width:16px;height:16px;fill:none;stroke:var(--cinza);stroke-width:2.2;stroke-linecap:round}
+.ca-aviso{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);background:#3b3d40;color:#fff;font-size:12.5px;line-height:1.35;padding:8px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;visibility:hidden;pointer-events:none;transition:.25s;z-index:5}
+.ca-aviso::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.ca-busca.avisa .ca-aviso{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ca-menu{margin-top:18px;opacity:0;transform:translateY(16px);transition:.4s}
+body.menu .ca-menu{opacity:1;transform:none}
+.ca-menu input{width:100%;height:50px;font-size:18px;padding-left:18px}
+.ca-menu button{right:10px}
+.ca-menu svg{width:20px;height:20px}
+html.escuro .ca-busca input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#e6e7e8}
+html.escuro .ca-busca svg{stroke:#e6e7e8}
+@media(prefers-color-scheme:dark){.ca-busca input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:#e6e7e8}.ca-busca svg{stroke:#e6e7e8}}
+/* === barra superior 40% menor no computador (27/12, Ian) === */
+@media(min-width:861px){
+  :root{--head:58px}
+  header.rolou{--head:52px;height:52px}
+  .logo img{height:clamp(32px,3.2vw,50px)}
+  header.rolou .logo img{height:32px}
+  .links{align-items:center}
+  .links a{font-size:clamp(14px,1.05vw,17px)}
+}
+.ca-topo input{width:clamp(170px,12.5vw,210px)}
+.ca-topo .ca-aviso{left:auto;right:0;transform:translateY(-4px)}
+.ca-topo.avisa .ca-aviso{transform:none}
+.ca-topo .ca-aviso::before{left:auto;right:18px;transform:rotate(45deg)}

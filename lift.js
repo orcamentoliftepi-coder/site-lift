@@ -136,3 +136,13 @@ addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lupaB
 })();
 return {ZAP,zapUrl,esc,reduz,busca,acha,norm,PRODUTOS};
 })();
+
+/* busca de C.A.: só números; abre a página do C.A. no consultaca.com */
+document.querySelectorAll('.ca-busca').forEach(f=>{
+  const i=f.querySelector('input'),av=f.querySelector('.ca-aviso');let t;
+  const avisa=m=>{av.textContent=m;f.classList.add('avisa');clearTimeout(t);t=setTimeout(()=>f.classList.remove('avisa'),2600)};
+  i.addEventListener('input',()=>{const so=i.value.replace(/\D/g,'');if(so!==i.value){i.value=so;avisa('O campo para procurar C.A. só aceita números.')}});
+  f.addEventListener('submit',e=>{e.preventDefault();const n=i.value.replace(/\D/g,'');
+    if(!n){avisa('Digite o número do C.A.');i.focus();return}
+    window.open('https://consultaca.com/'+n,'_blank','noopener')});
+});

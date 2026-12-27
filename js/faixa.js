@@ -18,8 +18,8 @@
   var liga=q?q!=='0':(hoje>=FAIXA.de&&hoje<=FAIXA.ate);
   if(!liga)return;
   function monta(){
-    var hd=document.getElementById('topo'),lg=hd&&hd.querySelector('.logo');if(!lg||hd.querySelector('.faixa'))return;
-    var fx=document.createElement('div');fx.className='faixa';fx.setAttribute('role','marquee');fx.setAttribute('aria-label',FAIXA.frases.join(' '));
+    var hd=document.getElementById('topo'),lg=hd&&hd.querySelector('.logo');if(!lg||hd.querySelector('.fcamp'))return;
+    var fx=document.createElement('div');fx.className='fcamp';fx.setAttribute('role','marquee');fx.setAttribute('aria-label',FAIXA.frases.join(' '));
     var tr=document.createElement('div');tr.className='faixa-trilho';tr.setAttribute('aria-hidden','true');
     var um=document.createElement('span');um.className='faixa-volta';
     FAIXA.frases.forEach(function(f){var s=document.createElement('span');s.className='faixa-frase';s.textContent=f;um.appendChild(s)});
