@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<script src="js/temas.js?v=20261228d"></script><script src="js/faixa.js?v=20261228d" defer></script><link rel="stylesheet" href="lift.css?v=20261228d">
+<script src="js/temas.js?v=20261228e"></script><script src="js/faixa.js?v=20261228e" defer></script><link rel="stylesheet" href="lift.css?v=20261228e">
 </head>
 <body>
 
@@ -46,7 +46,7 @@
     <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a></div></li>
     <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Endereço</b>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</div></li>
   </ul>
-  <div class="mapa"><iframe data-src="https://www.google.com/maps?q=Rua+T+31,+Plano+Diretor+Sul,+Palmas+-+TO,+77063-388&amp;z=16&amp;output=embed" title="Mapa: endereço da LIFT em Palmas – TO" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <div class="ct-mapa"><iframe data-src="https://www.google.com/maps?q=Rua+T+31,+Plano+Diretor+Sul,+Palmas+-+TO,+77063-388&amp;z=16&amp;output=embed" title="Mapa: endereço da LIFT em Palmas – TO" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   <a class="mapa-link revela" href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a>
 </div>
 <form class="form revela" id="form" novalidate>
@@ -82,7 +82,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261228d"></script>
+<script src="lift.js?v=20261228e"></script>
 <script>
 {
 const EMAIL='orcamento.liftepi@gmail.com'; /* e-mail da LIFT que recebe os contatos (Ian, 26/12) */
@@ -141,7 +141,7 @@ f.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>i
 </script>
 <script>
 /* computador: coluna da esquerda com a mesma altura do formulário (o mapa ocupa a sobra) */
-(()=>{const e=document.getElementById('ctEsq'),f=document.getElementById('form'),m=e.querySelector('.mapa'),mq=matchMedia('(min-width:861px)');
+(()=>{const e=document.getElementById('ctEsq'),f=document.getElementById('form'),m=e.querySelector('.ct-mapa'),mq=matchMedia('(min-width:861px)');
 const t=f.querySelector('textarea');let ocup=0;
 const aj=()=>{if(ocup)return;ocup=1;m.style.height='';t.style.height='';
   if(mq.matches){const d=f.offsetHeight-e.offsetHeight;
