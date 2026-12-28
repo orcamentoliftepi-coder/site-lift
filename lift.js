@@ -137,12 +137,23 @@ addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lupaB
 return {ZAP,zapUrl,esc,reduz,busca,acha,norm,PRODUTOS};
 })();
 
-/* busca de C.A.: só números; abre a página do C.A. no consultaca.com */
+/* busca de C.A.: só números; confere se o C.A. existe (/api/ca/<n> no nosso Worker) e abre a página dele no consultaca.com */
+const caCache={};
+const caConfere=n=>caCache[n]||(caCache[n]=fetch('/api/ca/'+n).then(r=>r.ok?r.json():{existe:null}).then(j=>j.existe).catch(()=>null));
 document.querySelectorAll('.ca-busca').forEach(f=>{
-  const i=f.querySelector('input'),av=f.querySelector('.ca-aviso');let t;
-  const avisa=m=>{av.textContent=m;f.classList.add('avisa');clearTimeout(t);t=setTimeout(()=>f.classList.remove('avisa'),2600)};
-  i.addEventListener('input',()=>{const so=i.value.replace(/\D/g,'');if(so!==i.value){i.value=so;avisa('O campo para procurar C.A. só aceita números.')}});
-  f.addEventListener('submit',e=>{e.preventDefault();const n=i.value.replace(/\D/g,'');
+  const i=f.querySelector('input'),av=f.querySelector('.ca-aviso');let t,d;
+  const avisa=(m,ms)=>{av.textContent=m;f.classList.add('avisa');clearTimeout(t);t=setTimeout(()=>f.classList.remove('avisa'),ms||2600)};
+  i.addEventListener('input',()=>{const so=i.value.replace(/\D/g,'');if(so!==i.value){i.value=so;avisa('O campo para procurar C.A. só aceita números.')}
+    clearTimeout(d);if(so.length>=3)d=setTimeout(()=>caConfere(+so),350)}); /* confere enquanto digita: no Enter a resposta já está pronta */
+  f.addEventListener('submit',async e=>{e.preventDefault();const n=+i.value.replace(/\D/g,'')||0;
     if(!n){avisa('Digite o número do C.A.');i.focus();return}
-    window.open('https://consultaca.com/'+n,'_blank','noopener')});
+    const url='https://consultaca.com/'+n;
+    let pronto;caConfere(n).then(v=>pronto={v});await new Promise(r=>setTimeout(r,0));
+    if(pronto){ if(pronto.v===false){avisa('Não encontramos esse C.A. Verifique se o número está correto.',3000);return}
+      window.open(url,'_blank','noopener');return}
+    /* resposta ainda não chegou: abre a aba já (sem bloqueio de pop-up) e decide em seguida */
+    const w=window.open('','_blank');f.classList.add('buscando');
+    const v=await caConfere(n);f.classList.remove('buscando');
+    if(v===false){if(w)w.close();avisa('Não encontramos esse C.A. Verifique se o número está correto.',3000);return}
+    if(w){try{w.opener=null}catch(_){}w.location.href=url}else location.href=url});
 });

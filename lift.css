@@ -1083,3 +1083,5 @@ html.escuro .ca-busca svg{stroke:#e6e7e8}
 .ca-topo .ca-aviso{left:auto;right:0;transform:translateY(-4px)}
 .ca-topo.avisa .ca-aviso{transform:none}
 .ca-topo .ca-aviso::before{left:auto;right:18px;transform:rotate(45deg)}
+.ca-busca.buscando button svg{animation:caGira 1s linear infinite;transform-origin:center}
+@keyframes caGira{to{transform:rotate(360deg)}}

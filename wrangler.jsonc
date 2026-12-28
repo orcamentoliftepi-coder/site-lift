@@ -1,9 +1,12 @@
 {
-  // Site estático da LIFT servido como Worker de arquivos (Cloudflare)
+  // Site da LIFT: Worker com arquivos estáticos (Cloudflare) + /api/ca/<n> (worker.js)
   "name": "site-lift",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }
