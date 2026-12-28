@@ -1085,3 +1085,13 @@ html.escuro .ca-busca svg{stroke:#e6e7e8}
 .ca-topo .ca-aviso::before{left:auto;right:18px;transform:rotate(45deg)}
 .ca-busca.buscando button svg{animation:caGira 1s linear infinite;transform-origin:center}
 @keyframes caGira{to{transform:rotate(360deg)}}
+/* Computador: a barra da home tem o tamanho de lupa + frase (igual ao celular) */
+@media(min-width:861px){
+  .busca-slot{width:fit-content;max-width:calc(100% - 24px)}
+  .busca-slot .busca{width:auto}
+  .busca-slot .busca label{position:relative;display:inline-flex}
+  .busca-slot .busca .ph{display:block;white-space:nowrap;font:400 16px "Open Sans",sans-serif;pointer-events:none}
+  .busca-slot .busca input{position:absolute;inset:0;width:100%;padding:0 16px 0 48px;font-size:16px}
+  .busca-slot .busca input::placeholder{color:transparent!important}
+  .busca-slot .busca input:not(:placeholder-shown)+.ph{visibility:hidden}
+}
