@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
 <script>try{if(sessionStorage.getItem("liftTroca")){document.documentElement.classList.add("chegando");sessionStorage.removeItem("liftTroca")}}catch(e){}</script>
-<script src="js/temas.js?v=20261228b"></script><script src="js/faixa.js?v=20261228b" defer></script><link rel="stylesheet" href="lift.css?v=20261228b">
+<script src="js/temas.js?v=20261228c"></script><script src="js/faixa.js?v=20261228c" defer></script><link rel="stylesheet" href="lift.css?v=20261228c">
 </head>
 <body>
 
@@ -38,14 +38,16 @@
 
 <main>
 <section class="pag"><div class="wrap contato">
-<div>
+<div class="ct-esq" id="ctEsq">
   <h1 class="revela">Fale conosco</h1>
   <p class="lead revela">Preencha o formulário e nosso time responde pelo WhatsApp, ou fale direto pelos canais abaixo.</p>
   <ul class="dados revela">
     <li><svg viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Z"/></svg><div><b>WhatsApp</b><a href="https://wa.me/5563992668827" target="_blank" rel="noopener">(63) 9 9266-8827</a></div></li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Endereço</b>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388<br><a href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a></div></li>
     <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/lift.epis/" target="_blank" rel="noopener">@lift.epis</a></div></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Endereço</b>Rua T 31, R. NS 34, Lote 01, QC 01 C, Plano Diretor Sul, Palmas – TO, 77063-388</div></li>
   </ul>
+  <div class="mapa revela"><iframe src="https://www.google.com/maps?q=Rua+T+31,+Plano+Diretor+Sul,+Palmas+-+TO,+77063-388&amp;z=16&amp;output=embed" title="Mapa: endereço da LIFT em Palmas – TO" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  <a class="mapa-link revela" href="https://maps.app.goo.gl/38ujYnPS6KrCsL9i9" target="_blank" rel="noopener">Ver no Google Maps</a>
 </div>
 <form class="form revela" id="form" novalidate>
   <input name="nome" placeholder="Nome" autocomplete="name" required>
@@ -58,8 +60,8 @@
   <p class="aviso" id="empresa" hidden></p>
   <textarea name="msg" placeholder="Deixe sua mensagem" required></textarea>
   <div class="botoes">
-    <button type="submit" class="sec" data-modo="email" id="btEmail"><span>Enviar<span class="pc-so"> por</span> e-mail</span></button>
-    <button type="submit" data-modo="zap"><span>Enviar<span class="pc-so"> no</span> WhatsApp</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="submit" class="sec" data-modo="email" id="btEmail"><span class="rot"><span class="pc-so">Enviar </span>e-mail</span><span class="ic ic-gm" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M8 38h6V24.5L5 18v17a3 3 0 0 0 3 3z"/><path fill="#34A853" d="M34 38h6a3 3 0 0 0 3-3V18l-9 6.5z"/><path fill="#FBBC04" d="M34 13v11.5l9-6.5v-4a4.5 4.5 0 0 0-7.2-3.6z"/><path fill="#EA4335" d="M14 24.5V13l10 7.5L34 13v11.5L24 32z"/><path fill="#C5221F" d="M5 14v4l9 6.5V13l-2.8-2.1A4.5 4.5 0 0 0 5 14z"/></svg></span></button>
+    <button type="submit" data-modo="zap"><span class="rot"><span class="pc-so">Enviar </span>mensagem</span><span class="ic ic-zap" aria-hidden="true"><img src="img/zap.png" alt=""></span></button>
   </div>
   <p class="aviso" id="aviso">Escolha como prefere enviar: a mensagem abre pronta no WhatsApp ou no seu e-mail.</p>
 </form>
@@ -80,7 +82,7 @@
 </a>
 
 <script src="js/produtos-dados.js"></script>
-<script src="lift.js?v=20261228b"></script>
+<script src="lift.js?v=20261228c"></script>
 <script>
 {
 const EMAIL='orcamento.liftepi@gmail.com'; /* e-mail da LIFT que recebe os contatos (Ian, 26/12) */
@@ -136,6 +138,16 @@ f.addEventListener('submit',async e=>{
 });
 f.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',()=>i.classList.remove('erro')));
 }
+</script>
+<script>
+/* computador: coluna da esquerda com a mesma altura do formulário (o mapa ocupa a sobra) */
+(()=>{const e=document.getElementById('ctEsq'),f=document.getElementById('form'),m=e.querySelector('.mapa'),mq=matchMedia('(min-width:861px)');
+const t=f.querySelector('textarea');let ocup=0;
+const aj=()=>{if(ocup)return;ocup=1;m.style.height='';t.style.height='';
+  if(mq.matches){const d=f.offsetHeight-e.offsetHeight;
+    if(d>0)m.style.height=(m.offsetHeight+d)+'px';else if(d<0)t.style.height=(t.offsetHeight-d)+'px'}
+  requestAnimationFrame(()=>ocup=0)};
+new ResizeObserver(aj).observe(f);addEventListener('resize',aj);mq.addEventListener('change',aj);document.fonts&&document.fonts.ready.then(aj)})();
 </script>
 </body>
 </html>
