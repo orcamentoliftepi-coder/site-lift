@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /cotacao
+Sitemap: https://liftepi.com.br/sitemap.xml
