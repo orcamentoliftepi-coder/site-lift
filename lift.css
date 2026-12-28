@@ -1120,3 +1120,6 @@ html.escuro .ca-busca svg{stroke:#e6e7e8}
 
 .form .botoes .ic svg{display:block}
 @media(max-width:860px){.form .botoes .rot{display:inline-block}.form .botoes .rot::first-letter{text-transform:uppercase}}
+
+/* Home: texto para o Google (discreto, à direita, justificado) */
+.sobre-epi{max-width:500px;margin:clamp(36px,4vw,56px) 0 0 auto;text-align:justify;hyphens:auto;font-size:13px;line-height:1.65;color:var(--cinza-cl);opacity:.85}
