@@ -195,7 +195,7 @@
       var n;do{n=Math.floor(Math.random()*FRASES.length)}while(n===ult&&FRASES.length>1);
       try{sessionStorage.setItem('liftFraseJan',n)}catch(e){}
       var bx=document.createElement('div');bx.className='tema-jan';
-      bx.innerHTML='<p class="tj-t">Janeiro, mês da saúde mental</p><p class="tj-f"></p><a class="tj-b" href="downloads.html#nr-1">Leia a NR-1</a>';
+      bx.innerHTML='<p class="tj-t">Janeiro, mês da saúde mental</p><p class="tj-f"></p><a class="tj-b" href="/downloads#nr-1">Leia a NR-1</a>';
       bx.querySelector('.tj-f').textContent=FRASES[n];hero.appendChild(bx);
       function pos(){var tp=document.getElementById('topo'),fr=document.getElementById('frase');if(!fr)return;
         var hr=hero.getBoundingClientRect(),a=tp?tp.getBoundingClientRect().bottom:0,b=fr.getBoundingClientRect().top;

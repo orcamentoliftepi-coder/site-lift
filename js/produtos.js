@@ -132,7 +132,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#lista'))$('lista').
 const q0=new URLSearchParams(location.search).get('q');
 if(q0){q=q0.trim();$('pfQ').value=q;}
 if(new URLSearchParams(location.search).has('busca'))setTimeout(()=>$('pfQ').focus(),400);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="produtos.html?q="]');if(!a)return;e.preventDefault();const v=new URL(a.href).searchParams.get('q')||'';q=v;$('pfQ').value=v;fil=null;aberto=null;tipos();desenha();history.replaceState(null,'','?q='+encodeURIComponent(v));document.querySelectorAll('.res').forEach(r=>r.classList.remove('on'));$('pfN').scrollIntoView({behavior:'smooth',block:'center'})},true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/produtos?q="]');if(!a)return;e.preventDefault();const v=new URL(a.href).searchParams.get('q')||'';q=v;$('pfQ').value=v;fil=null;aberto=null;tipos();desenha();history.replaceState(null,'','?q='+encodeURIComponent(v));document.querySelectorAll('.res').forEach(r=>r.classList.remove('on'));$('pfN').scrollIntoView({behavior:'smooth',block:'center'})},true);
 desenha();lista();doHash();
 
 /* pedido de cotação: janela com nome (opcional) e quantidade (obrigatória); abre o WhatsApp com os itens e o link do PDF */

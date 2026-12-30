@@ -24,6 +24,11 @@ async function confereCA(n) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // www.liftepi.com.br -> liftepi.com.br (301), para o Google indexar um endereço só
+    if (url.hostname === 'www.liftepi.com.br') {
+      url.hostname = 'liftepi.com.br';
+      return Response.redirect(url.toString(), 301);
+    }
     const m = url.pathname.match(/^\/api\/ca\/(\d{1,7})\/?$/);
     if (m) {
       const n = String(parseInt(m[1], 10));

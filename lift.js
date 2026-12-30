@@ -43,8 +43,9 @@ if(sand){
 }
 
 /* marca a página atual no menu */
-const aqui=location.pathname.split('/').pop()||'index.html';
-document.querySelectorAll('.links a,.menu-cel a').forEach(a=>{if(a.getAttribute('href')===aqui)a.setAttribute('aria-current','page')});
+const pgN=p=>p.replace(/\.html$/,'').replace(/\/index$/,'/');
+const aqui=pgN(location.pathname);
+document.querySelectorAll('.links a,.menu-cel a').forEach(a=>{if(pgN(new URL(a.href,location.href).pathname)===aqui)a.setAttribute('aria-current','page')});
 
 /* revelar ao rolar */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
@@ -101,19 +102,19 @@ function busca(q,res){
     const {exatos,parecidos}=acha(t);
     const hc=[...exatos,...parecidos].slice(0,5),tot=exatos.length+parecidos.length;
     const hits=hc.length?[]:PROD.filter(x=>p.every(w=>norm(x).includes(w))).slice(0,5);
-    res.innerHTML=hc.map(x=>`<a href="produtos.html#p${x.id}">${esc(x.nome)}<small>${exatos.includes(x)?'ver produto':'pode servir'}</small></a>`).join('')+
-      (tot?`<a class="ver" href="produtos.html?q=${encodeURIComponent(t)}">Ver itens<small>${tot} ${tot===1?'item':'itens'} →</small></a>`:'')+
+    res.innerHTML=hc.map(x=>`<a href="/produtos#p${x.id}">${esc(x.nome)}<small>${exatos.includes(x)?'ver produto':'pode servir'}</small></a>`).join('')+
+      (tot?`<a class="ver" href="/produtos?q=${encodeURIComponent(t)}">Ver itens<small>${tot} ${tot===1?'item':'itens'} →</small></a>`:'')+
       hits.map(x=>`<a href="${zapUrl('Olá! Vim pelo site e tenho interesse em: '+x)}" target="_blank" rel="noopener">${esc(x)}<small>pedir orçamento</small></a>`).join('')+
       `<a class="wa" href="${zapUrl('Olá! Vim pelo site e estou procurando: '+t)}" target="_blank" rel="noopener">${tot||hits.length?'Não é isso?':'Não encontrou?'} Pergunte ao nosso time<small>→</small></a>`;
     res.classList.add('on');
   });
-  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){e.preventDefault();location.href='produtos.html?q='+encodeURIComponent(q.value.trim())}});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){e.preventDefault();location.href='/produtos?q='+encodeURIComponent(q.value.trim())}});
   document.addEventListener('click',e=>{if(!e.target.closest('.busca,#lupaBtn'))res.classList.remove('on')});
 }
 
 /* lupa do topo nas páginas sem busca própria: leva à busca de Produtos */
 addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lupaBtn');if(!lb||document.getElementById('res'))return;
-  lb.addEventListener('click',()=>{const f=document.getElementById('pfQ');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.focus(),300)}else location.href='produtos.html?busca=1'})});
+  lb.addEventListener('click',()=>{const f=document.getElementById('pfQ');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.focus(),300)}else location.href='/produtos?busca=1'})});
 
 /* transição entre páginas do site */
 (()=>{
@@ -127,7 +128,7 @@ addEventListener('DOMContentLoaded',()=>{const lb=document.getElementById('lupaB
     if(a.target==='_blank'||a.hasAttribute('download'))return;
     const u=new URL(a.href,location.href);
     const pag=p=>p.replace(/\/index\.html$|\/$/,'/').replace(/\.html$/,'');
-    if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname)||pag(u.pathname)===pag(location.pathname))return;
+    if(u.origin!==location.origin||!/(\.html|\/|\/[a-z-]+)$/.test(u.pathname)||pag(u.pathname)===pag(location.pathname))return;
     e.preventDefault();
     const casa=pag(u.pathname).endsWith('/'); /* indo para a home: tela clareia em branco */
     try{sessionStorage.setItem('liftTroca',casa?'casa':'1')}catch(_){}

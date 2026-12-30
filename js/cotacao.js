@@ -12,7 +12,7 @@ window.LIFT_COT=(()=>{
   const codifica=d=>b64(JSON.stringify(d));
   const decodifica=s=>{try{const d=JSON.parse(deB64(s));if(d&&Array.isArray(d.i))return d}catch(_){}return null};
   const BASE=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?location.origin+'/':'https://liftepi.com.br/';
-  const link=d=>BASE+'cotacao.html#d='+codifica(d);
+  const link=d=>BASE+'/cotacao#d='+codifica(d);
 
   function mensagem(d){
     const ola=d.c?`Olá! Sou ${d.c} e vim pelo site da LIFT.`:'Olá! Vim pelo site da LIFT.';
